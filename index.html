@@ -317,6 +317,32 @@
   body { overflow: hidden; background: var(--page); }
 }
 @layer components {
+  /* ---------- Téléphone uniquement ---------- */
+  .gate { display: none; }
+  @media (hover: hover) and (pointer: fine) and (min-width: 700px) {
+    .stage, .sheet, .preview { display: none !important; }
+    .gate {
+      display: grid; place-items: center; min-height: 100vh; padding: var(--space-5);
+      background: var(--sea2);
+    }
+  }
+  .gate-card {
+    max-width: 30rem; padding: var(--space-5); text-align: center;
+    background: var(--paper); color: var(--ink);
+    border: 3px solid var(--ink); border-radius: 18px; box-shadow: 6px 6px 0 var(--ink);
+  }
+  .gate-card .narr-kicker { color: var(--red); font-size: .8rem; }
+  .gate-title { font-family: var(--font-title); font-weight: 400; font-size: 2rem; line-height: 1.1; margin: .4rem 0 .8rem; }
+  .gate-text { margin: 0 0 .6rem; }
+  .gate-url { margin: 0; font-weight: 800; font-size: 1.1rem; word-break: break-all; padding: .6rem .8rem; background: var(--cream); border: 2px dashed var(--wood); border-radius: 8px; }
+  .oops {
+    position: fixed; z-index: 50; left: 8px; right: 8px; bottom: calc(env(safe-area-inset-bottom) + 8px);
+    padding: .6rem .8rem; border-radius: 10px;
+    background: #fff; color: #8e3626; border: 2px solid #8e3626;
+    font: 600 13px/1.35 system-ui, sans-serif;
+  }
+  .oops[hidden] { display: none; }
+
   .stage {
     position: relative;
     width: min(100vw, 480px);
@@ -434,6 +460,101 @@
   .record .spin { transform-box: fill-box; transform-origin: center; animation: spin-rec 3.2s linear infinite; }
   @keyframes spin-rec { to { transform: rotate(360deg); } }
 
+  /* ---------- Choix des escales ---------- */
+  .isles { display: flex; align-items: center; gap: 1.4cqw; margin-top: 2.6cqw; }
+  .isles[hidden] { display: none; }
+  .isles-label { font-family: var(--font-ui); font-weight: 800; font-size: 2.6cqw; letter-spacing: .14em; text-transform: uppercase; margin-right: auto; color: var(--wood-sh); }
+  .isles button {
+    width: 44px; height: 44px; border-radius: 50%; border: 2.5px solid var(--ink);
+    background: var(--paper); color: var(--ink); font-family: var(--font-gothic); font-size: 16px; cursor: pointer;
+    transition: transform var(--dur-1) var(--ease-out);
+  }
+  .isles button[aria-pressed="true"] { background: var(--red); color: var(--paper); }
+  .isles button:disabled { opacity: .35; cursor: default; }
+  .isles button:active:not(:disabled) { transform: scale(.92); }
+
+  /* ---------- Île des Manèges ---------- */
+  .booth-text { font-family: var(--font-gothic); font-size: 10px; letter-spacing: 1px; fill: var(--paper); stroke: none; }
+  .ferris { animation: spin-slow 24s linear infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+  .spot.today .wagon { animation: rattle .9s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+  @keyframes rattle { 25% { transform: translateY(-3px) rotate(-2deg); } 75% { transform: translateY(-1px) rotate(2deg); } }
+  .record-banner {
+    display: grid; gap: .15rem; padding: .7rem .9rem .8rem;
+    background: var(--red); color: var(--paper); border: 3px solid var(--ink); border-radius: 8px;
+    box-shadow: 4px 4px 0 var(--ink); transform: rotate(-1deg);
+  }
+  .record-kicker { font-size: .7rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+  .record-banner strong { font-family: var(--font-gothic); font-weight: 400; font-size: 1.3rem; line-height: 1.15; }
+  .record-banner span:last-child { font-size: .9rem; font-weight: 600; }
+  .ride-track { display: block; width: 100%; height: auto; margin: .3rem 0; overflow: visible; }
+  .rail-shape { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+  .rail-top { fill: none; stroke: var(--red); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+  .rail-ground { stroke: var(--wood); stroke-width: 3; stroke-dasharray: 2 6; }
+  .rail-supports path { stroke: var(--wood-sh); stroke-width: 1.6; }
+  .ride-stats { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem .9rem; margin: 0; }
+  .ride-stats div { border-top: 2px solid var(--cream-sh); padding-top: .3rem; }
+  .ride-stats dt { font-size: .78rem; font-weight: 700; color: var(--wood-sh); }
+  .ride-stats dd { margin: 0; font-family: var(--font-gothic); font-size: 1.7rem; line-height: 1.1; }
+  .ride-stats dd small { font-family: var(--font-ui); font-weight: 700; font-size: .85rem; margin-left: .25rem; }
+  .ride-track.top { max-height: 320px; }
+  .rail-station { fill: none; stroke: var(--wood-sh); stroke-width: 9; stroke-linecap: butt; }
+  .view-label { margin: -.2rem 0 0; text-align: center; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--wood-sh); }
+  .spot.secret.hidden-item .halo { opacity: .7; }
+  .queue-text { font-family: var(--font-gothic); font-size: 12px; fill: var(--paper); text-anchor: middle; }
+  .queue-sign { animation: sway 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+  @keyframes sway { 50% { rotate: 4deg; } }
+  .record-banner.queue { background: var(--ink); }
+  .clock-hand { animation: tick 1.2s steps(8) infinite; transform-origin: 0 0; }
+  @keyframes tick { to { transform: rotate(360deg); } }
+  .fly-bubble path { }
+  .fly-text { font-family: var(--font-gothic); font-size: 11px; fill: var(--red); text-anchor: middle; }
+  .tent { transform-box: fill-box; transform-origin: 50% 0; animation: flail .18s ease-in-out infinite alternate; }
+  .tent.t1 { animation-delay: -.06s; } .tent.t2 { animation-delay: -.12s; } .tent.t3 { animation-delay: -.03s; }
+  @keyframes flail { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
+  .view-label.poulpo-gone { color: var(--red); }
+  .spot.secret .secret-card { animation: float-card 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes float-card { 50% { transform: translateY(-4px) rotate(-4deg); } }
+  .secret-big { display: block; width: min(70%, 240px); height: auto; margin: .2rem auto; overflow: visible; }
+  .record-banner.legend { background: var(--sea2); }
+  .item-stats { display: grid; grid-template-columns: auto 1fr; gap: .35rem .9rem; margin: 0; padding: .75rem .9rem; border: 2px dashed var(--wood); border-radius: 10px; }
+  .item-stats dt { font-weight: 800; color: var(--wood-sh); }
+  .item-stats dd { margin: 0; }
+  .item-stats .stars { color: var(--gold-sh); font-size: 1.1rem; letter-spacing: .1em; }
+  .sources { margin: 0; font-size: .75rem; color: var(--wood-sh); }
+
+  /* ---------- Île des Doudous ---------- */
+  .mystery { font-family: var(--font-gothic); font-size: 26px; fill: var(--paper); stroke: var(--ink); stroke-width: 4px; paint-order: stroke; text-anchor: middle; }
+  .spot.today .plush { animation: hop 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+  .royals { animation: breathe 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+  @keyframes hop { 50% { transform: translateY(-6px) scaleY(1.03); } }
+  @keyframes breathe { 50% { transform: scale(1.015, .985); } }
+  .avatar { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--cream); border: 2px solid var(--ink); padding: 3px; overflow: visible; }
+  .mystery.hot { fill: var(--red); font-size: 40px; animation: pulse-q 1.3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .halo-ring { fill: none; stroke: var(--red); stroke-width: 3; animation: ring 1.3s var(--ease-out) infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes ring { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+  .halo { animation: halo 1.3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pulse-q { 50% { transform: scale(1.2) rotate(-6deg); } }
+  @keyframes halo { 50% { transform: scale(1.25); opacity: .7; } }
+  .face-panel { display: block; width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 6px; background: var(--paper); }
+  .avatar.reveal { animation: reveal .6s var(--ease-out); }
+  @keyframes reveal { from { transform: scale(.3) rotate(-20deg); opacity: 0; } }
+  .avatar.big { width: 84px; height: 84px; border: 0; background: none; padding: 0; border-radius: 0; }
+  .dlg { display: grid; gap: .6rem; }
+  .line { display: flex; align-items: flex-end; gap: .5rem; }
+  .line.right { flex-direction: row-reverse; }
+  .bubble { position: relative; max-width: 80%; padding: .5rem .75rem .6rem; background: #fff; border: 2px solid var(--ink); border-radius: 14px; line-height: 1.35; }
+  .line.left .bubble { border-bottom-left-radius: 4px; }
+  .line.right .bubble { border-bottom-right-radius: 4px; background: var(--cream); }
+  .bubble .who { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
+  .bubble.weird { font-family: var(--font-gothic); font-size: 1.05rem; transform: rotate(-1.5deg); background: #ffe7c9; }
+  .dlg-narr { margin: .2rem 0; text-align: center; font-family: var(--font-mincho); font-weight: 800; font-style: italic; color: var(--wood-sh); }
+  .name-card { padding: .75rem .9rem; border: 2px dashed var(--wood); border-radius: 10px; }
+  .meter-label { display: flex; justify-content: space-between; margin: 0 0 .35rem; font-weight: 800; font-size: .9rem; }
+  .meter { height: 12px; border-radius: 999px; background: var(--cream-sh); overflow: hidden; border: 2px solid var(--ink); }
+  .meter span { display: block; height: 100%; width: 0; background: var(--red); transition: width 1s var(--ease-out) .2s; }
+  .why { margin: .45rem 0 0; font-size: .9rem; color: var(--wood-sh); }
+
   @media (prefers-reduced-motion: reduce) {
     .note-float { display: none; }
   }
@@ -442,6 +563,36 @@
 </style>
 </head>
 <body>
+
+<!-- Écran affiché sur ordinateur : le voyage se fait sur téléphone -->
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <p class="narr-kicker">Merry Chrysler</p>
+    <h1 class="gate-title">Ce voyage se fait sur téléphone</h1>
+    <p class="gate-text">Ouvre ce lien sur ton téléphone pour embarquer :</p>
+    <p class="gate-url" id="gate-url">sacrecourge.github.io/merrychrysler</p>
+  </div>
+</div>
+
+<!-- Rapport d'erreur visible à l'écran (diagnostic sur téléphone, sans console) -->
+<div class="oops" id="oops" hidden></div>
+<script>
+(function () {
+  var box = document.getElementById('oops');
+  function show(msg) {
+    box.hidden = false;
+    box.textContent = 'Oups, un bug : ' + msg + ' (fais une capture pour Claude)';
+  }
+  window.addEventListener('error', function (e) {
+    show((e.message || 'erreur') + (e.lineno ? ' · ligne ' + e.lineno : ''));
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    show(String(e.reason && e.reason.message || e.reason));
+  });
+  var u = document.getElementById('gate-url');
+  if (u && location.host) u.textContent = location.host + location.pathname;
+})();
+</script>
 
 <!-- ===================== DÉFINITIONS PARTAGÉES ===================== -->
 <svg class="defs" aria-hidden="true" focusable="false">
@@ -793,6 +944,7 @@
     <div class="narr" id="narr" aria-live="polite">
       <p class="narr-kicker" id="narr-kicker"></p>
       <p class="narr-text" id="narr-text"></p>
+      <div class="isles" id="isles" role="group" aria-label="Choisir l’escale" hidden></div>
     </div>
     <button class="act" id="act" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true"><use id="act-icon" href="#i-wheel"/></svg>
@@ -874,10 +1026,342 @@
   <symbol id="i-lock" viewBox="0 0 24 24">
     <rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/>
   </symbol>
+  <!-- ===================== DOUDOUS (couleurs en dur : utilisables via <use>) ===================== -->
+  <!-- Vavache : vache blanche toute ronde, tache noire sur l'oreille gauche, cornes crème, joues roses -->
+  <symbol id="dd-vavache" viewBox="-88 -106 176 106">
+    <g stroke="#1d1512" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-50 -60 C-70 -66 -84 -54 -78 -44 C-66 -42 -54 -48 -48 -54 Z" fill="#2a2220"/>
+      <path d="M-55 -57 C-68 -59 -76 -52 -73 -47 C-65 -47 -58 -51 -55 -54 Z" fill="#f6b7c3" stroke="none"/>
+      <path d="M50 -60 C70 -66 84 -54 78 -44 C66 -42 54 -48 48 -54 Z" fill="#fbf7ef"/>
+      <path d="M55 -57 C68 -59 76 -52 73 -47 C65 -47 58 -51 55 -54 Z" fill="#f6b7c3" stroke="none"/>
+      <path d="M-32 -74 C-36 -86 -32 -96 -26 -98 C-20 -94 -20 -84 -22 -74 Z" fill="#efe3bf"/>
+      <path d="M22 -74 C20 -84 20 -94 26 -98 C32 -96 36 -86 32 -74 Z" fill="#efe3bf"/>
+      <path d="M-33 -82 h10 M-32 -89 h8 M23 -82 h10 M24 -89 h8" stroke-width="1.2" fill="none"/>
+      <ellipse cx="0" cy="-40" rx="56" ry="40" fill="#fbf7ef"/>
+      <path d="M-54 -50 C-50 -70 -28 -80 -6 -79 C-14 -64 -18 -48 -34 -36 C-44 -30 -54 -36 -54 -50 Z" fill="#2a2220" stroke="none"/>
+      <path d="M-42 -8 C-46 -2 -40 4 -32 2 C-28 -2 -30 -8 -34 -10 Z M42 -8 C46 -2 40 4 32 2 C28 -2 30 -8 34 -10 Z" fill="#2a2220"/>
+      <path d="M-28 -46 q8 -9 16 0 M12 -46 q8 -9 16 0" fill="none" stroke-width="3"/>
+      <ellipse cx="-30" cy="-32" rx="6.5" ry="4" fill="#f4a3b4" stroke="none"/>
+      <ellipse cx="30" cy="-32" rx="6.5" ry="4" fill="#f4a3b4" stroke="none"/>
+      <ellipse cx="0" cy="-26" rx="17" ry="12.5" fill="#f3ede0"/>
+      <path d="M-6 -29 l-1.5 3 M6 -29 l1.5 3" fill="none" stroke-width="2.4"/>
+      <path d="M-15 -76 L-18 -98 L-7 -88 L0 -104 L7 -88 L18 -98 L15 -76 Z" fill="#f2c14e"/>
+      <circle cx="0" cy="-84" r="2.8" fill="#e2432f" stroke-width="1.2"/>
+      <path d="M-15 -79 H15" fill="none" stroke-width="1.4"/>
+    </g>
+  </symbol>
+
+  <!-- Cochonou : cochon rose tout rond, yeux fermés, gros groin, tache marron en cœur sur le dos -->
+  <symbol id="dd-cochonou" viewBox="-74 -104 148 104">
+    <g stroke="#1d1512" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-46 -80 C-60 -92 -70 -84 -64 -70 C-58 -68 -52 -72 -46 -80 Z" fill="#f5a9b8"/>
+      <path d="M46 -80 C60 -92 70 -84 64 -70 C58 -68 52 -72 46 -80 Z" fill="#f5a9b8"/>
+      <ellipse cx="0" cy="-46" rx="62" ry="44" fill="#f5a9b8"/>
+      <path d="M-62 -46 C-60 -20 -40 -4 -10 -2 C-34 -10 -50 -26 -54 -50 Z" fill="#e48c9e" stroke="none"/>
+      <path d="M-44 -70 c-4 -6 -14 -4 -12 4 c1 6 10 10 12 12 c2 -2 11 -6 12 -12 c2 -8 -8 -10 -12 -4 Z" fill="#a0522d" stroke-width="1.6"/>
+      <ellipse cx="-44" cy="-6" rx="12" ry="8" fill="#f5a9b8"/>
+      <ellipse cx="44" cy="-6" rx="12" ry="8" fill="#f5a9b8"/>
+      <path d="M-30 -52 q8 -9 16 0 M14 -52 q8 -9 16 0" fill="none" stroke-width="3"/>
+      <ellipse cx="0" cy="-32" rx="18" ry="14" fill="#f7b9c6"/>
+      <ellipse cx="-6.5" cy="-32" rx="2.8" ry="4" fill="#1d1512" stroke="none"/>
+      <ellipse cx="6.5" cy="-32" rx="2.8" ry="4" fill="#1d1512" stroke="none"/>
+      <g transform="translate(36 -84) rotate(18)">
+        <path d="M-12 8 L-14 -10 L-5 -3 L0 -14 L5 -3 L14 -10 L12 8 Z" fill="#f2c14e"/>
+        <circle cx="0" cy="0" r="2.4" fill="#2c9fb0" stroke-width="1.1"/>
+      </g>
+    </g>
+  </symbol>
+
+  <!-- Le couple royal, empilé comme sur la photo -->
+  <symbol id="dd-royals" viewBox="-92 -192 184 192">
+    <use href="#dd-cochonou" x="-74" y="-104" width="148" height="104"/>
+    <use href="#dd-vavache" x="-88" y="-188" width="176" height="106"/>
+  </symbol>
+
+  <!-- Cracrab : crabe rouge, yeux au bout des antennes -->
+  <symbol id="dd-cracrab" viewBox="-52 -88 104 94">
+    <g stroke="#1d1512" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-26 -10 l-10 8 M-28 -18 l-12 4 M26 -10 l10 8 M28 -18 l12 4" fill="none" stroke-width="3"/>
+      <path d="M-24 -38 L-32 -52 M24 -38 L32 -52" fill="none" stroke-width="5"/>
+      <path d="M-34 -50 C-48 -52 -46 -72 -32 -70 C-30 -64 -36 -62 -36 -58 C-30 -58 -26 -62 -24 -66 C-20 -56 -24 -48 -34 -50 Z" fill="#e2563f"/>
+      <path d="M34 -50 C48 -52 46 -72 32 -70 C30 -64 36 -62 36 -58 C30 -58 26 -62 24 -66 C20 -56 24 -48 34 -50 Z" fill="#e2563f"/>
+      <ellipse cx="0" cy="-26" rx="31" ry="23" fill="#e2563f"/>
+      <path d="M-28 -18 C-20 -4 20 -4 28 -18 C18 -10 -18 -10 -28 -18 Z" fill="#c94430" stroke="none"/>
+      <path d="M-9 -46 L-11 -60 M9 -46 L11 -60" fill="none" stroke-width="3"/>
+      <circle cx="-12" cy="-64" r="7.5" fill="#fff6e3"/>
+      <circle cx="12" cy="-64" r="7.5" fill="#fff6e3"/>
+      <path d="M-16 -64 q4 -5 8 0 M8 -64 q4 -5 8 0" fill="none" stroke-width="2.2"/>
+      <ellipse cx="-17" cy="-24" rx="5" ry="3.2" fill="#f6b7c3" stroke="none"/>
+      <ellipse cx="17" cy="-24" rx="5" ry="3.2" fill="#f6b7c3" stroke="none"/>
+      <path d="M-6 -26 q6 6 12 0" fill="none" stroke-width="2.2"/>
+    </g>
+  </symbol>
+
+  <!-- Mouettouette : mouette blanche toute ronde, bec jaune -->
+  <symbol id="dd-mouettouette" viewBox="-52 -88 104 94">
+    <g stroke="#1d1512" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-10 -4 l-4 4 h10 M10 -4 l-4 4 h10" fill="none" stroke="#e98a3c" stroke-width="3.4"/>
+      <ellipse cx="0" cy="-36" rx="28" ry="32" fill="#fbfbf8"/>
+      <path d="M-26 -44 C-42 -40 -44 -20 -30 -14 C-26 -22 -24 -34 -26 -44 Z" fill="#a9b5bb"/>
+      <path d="M26 -44 C42 -40 44 -20 30 -14 C26 -22 24 -34 26 -44 Z" fill="#a9b5bb"/>
+      <path d="M-14 -66 C-8 -74 8 -74 14 -66 C6 -70 -6 -70 -14 -66 Z" fill="#a9b5bb" stroke-width="1.4"/>
+      <path d="M-15 -46 q6 -7 12 0 M3 -46 q6 -7 12 0" fill="none" stroke-width="2.6"/>
+      <path d="M-8 -38 L8 -38 L0 -26 Z" fill="#f2c14e"/>
+      <circle cx="0" cy="-30.5" r="1.8" fill="#e2432f" stroke="none"/>
+      <ellipse cx="-17" cy="-34" rx="5" ry="3.2" fill="#f6b7c3" stroke="none"/>
+      <ellipse cx="17" cy="-34" rx="5" ry="3.2" fill="#f6b7c3" stroke="none"/>
+    </g>
+  </symbol>
+
+  <!-- Requinquin : requin bleu-gris, ventre blanc, petites dents, sourire -->
+  <symbol id="dd-requinquin" viewBox="-52 -88 104 94">
+    <g stroke="#1d1512" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-4 -54 C-2 -68 8 -78 14 -80 C14 -70 12 -60 14 -52 Z" fill="#6d8fa8"/>
+      <path d="M-34 -24 C-46 -22 -46 -8 -40 -4 C-36 -12 -32 -18 -30 -22 Z M34 -24 C46 -22 46 -8 40 -4 C36 -12 32 -18 30 -22 Z" fill="#6d8fa8"/>
+      <ellipse cx="0" cy="-30" rx="36" ry="28" fill="#7d9db5"/>
+      <path d="M-28 -16 C-18 2 18 2 28 -16 C18 -6 -18 -6 -28 -16 Z" fill="#f4f1ea" stroke="none"/>
+      <path d="M-20 -14 C-10 -6 10 -6 20 -14" fill="none" stroke-width="1.4"/>
+      <path d="M-17 -38 q6 -7 12 0 M5 -38 q6 -7 12 0" fill="none" stroke-width="2.6"/>
+      <ellipse cx="-22" cy="-28" rx="5" ry="3.2" fill="#f6b7c3" stroke="none"/>
+      <ellipse cx="22" cy="-28" rx="5" ry="3.2" fill="#f6b7c3" stroke="none"/>
+      <path d="M-12 -26 Q0 -16 12 -26 Z" fill="#6b1e1e"/>
+      <path d="M-9 -25 l2 3 l2 -3 l2 3 l2 -3 l2 3 l2 -3 l2 3 l2 -3" fill="#ffffff" stroke-width="1"/>
+      <path d="M-30 -36 l4 2 M-30 -30 l4 1" fill="none" stroke-width="1.4"/>
+    </g>
+  </symbol>
+
+  <!-- Baleinus : baleine bleue, jet d'eau, ventre rayé -->
+  <symbol id="dd-baleinus" viewBox="-52 -88 104 94">
+    <g stroke="#1d1512" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0 -54 C-2 -64 -8 -70 -14 -74 M0 -54 C0 -66 0 -72 0 -80 M0 -54 C2 -64 8 -70 14 -74" fill="none" stroke="#8fd6cb" stroke-width="3"/>
+      <circle cx="-16" cy="-77" r="2.6" fill="#8fd6cb" stroke="none"/><circle cx="16" cy="-77" r="2.6" fill="#8fd6cb" stroke="none"/><circle cx="0" cy="-82" r="2.4" fill="#8fd6cb" stroke="none"/>
+      <path d="M-36 -20 C-48 -18 -46 -4 -40 -2 C-36 -10 -34 -14 -32 -18 Z M36 -20 C48 -18 46 -4 40 -2 C36 -10 34 -14 32 -18 Z" fill="#4a7cbd"/>
+      <ellipse cx="0" cy="-28" rx="38" ry="27" fill="#5b8fd0"/>
+      <path d="M-30 -12 C-18 4 18 4 30 -12 C18 -4 -18 -4 -30 -12 Z" fill="#cfe3f5" stroke="none"/>
+      <path d="M-16 -8 v6 M-6 -6 v7 M6 -6 v7 M16 -8 v6" fill="none" stroke="#8ab1da" stroke-width="1.6"/>
+      <path d="M-18 -34 q6 -7 12 0 M6 -34 q6 -7 12 0" fill="none" stroke-width="2.6"/>
+      <ellipse cx="-24" cy="-24" rx="5.5" ry="3.4" fill="#f6b7c3" stroke="none"/>
+      <ellipse cx="24" cy="-24" rx="5.5" ry="3.4" fill="#f6b7c3" stroke="none"/>
+      <path d="M-5 -24 q5 5 10 0" fill="none" stroke-width="2.2"/>
+    </g>
+  </symbol>
+
+  <!-- Poulpo : pieuvre orange tachetée, gros yeux mi-clos un peu inquiétants, tentacules en spirale -->
+  <symbol id="dd-poulpo" viewBox="-52 -88 104 94">
+    <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <g stroke="#1d1512" stroke-width="8.5">
+        <path d="M-14 -30 C-24 -18 -36 -16 -38 -6 C-39 0 -32 2 -30 -3"/>
+        <path d="M-6 -28 C-10 -16 -18 -8 -14 -2 C-10 2 -6 -2 -8 -5"/>
+        <path d="M6 -28 C10 -16 18 -8 14 -2 C10 2 6 -2 8 -5"/>
+        <path d="M14 -30 C24 -18 36 -16 38 -6 C39 0 32 2 30 -3"/>
+      </g>
+      <g stroke="#f39a2b" stroke-width="5.2">
+        <path d="M-14 -30 C-24 -18 -36 -16 -38 -6 C-39 0 -32 2 -30 -3"/>
+        <path d="M-6 -28 C-10 -16 -18 -8 -14 -2 C-10 2 -6 -2 -8 -5"/>
+        <path d="M6 -28 C10 -16 18 -8 14 -2 C10 2 6 -2 8 -5"/>
+        <path d="M14 -30 C24 -18 36 -16 38 -6 C39 0 32 2 30 -3"/>
+      </g>
+    </g>
+    <g stroke="#1d1512" stroke-width="2.2" stroke-linejoin="round">
+      <ellipse cx="0" cy="-50" rx="25" ry="28" fill="#f39a2b"/>
+      <g fill="#d9781c" stroke="none">
+        <circle cx="-10" cy="-68" r="3"/><circle cx="4" cy="-72" r="2.6"/><circle cx="14" cy="-64" r="3"/><circle cx="-16" cy="-56" r="2.4"/><circle cx="18" cy="-50" r="2.2"/><circle cx="-4" cy="-60" r="2"/>
+      </g>
+      <circle cx="-9" cy="-42" r="7" fill="#ffffff"/>
+      <circle cx="9" cy="-42" r="7" fill="#ffffff"/>
+      <circle cx="-6.5" cy="-40" r="3" fill="#1d1512" stroke="none"/>
+      <circle cx="11.5" cy="-40" r="3" fill="#1d1512" stroke="none"/>
+      <path d="M-16.5 -43 C-14 -50 -4 -50 -1.5 -43 Z M1.5 -43 C4 -50 14 -50 16.5 -43 Z" fill="#f39a2b"/>
+      <path d="M-4 -31 q4 2 8 0" fill="none" stroke-width="1.8"/>
+    </g>
+  </symbol>
+
+  <!-- Visiteur mystère : un grand point d'interrogation (suspense avant le retour de Poulpo) -->
+  <symbol id="dd-mystere" viewBox="-52 -88 104 94">
+    <path d="M-30 0 C-26 -30 26 -30 30 0 Z" fill="#f1d38f" stroke="#1d1512" stroke-width="2.2" stroke-linejoin="round"/>
+    <text x="0" y="-14" text-anchor="middle" font-family="Dela Gothic One, Arial Black, sans-serif" font-weight="900" font-size="62" fill="#fff6e3" stroke="#1d1512" stroke-width="5" paint-order="stroke" stroke-linejoin="round">?</text>
+  </symbol>
+
+  <!-- Poulpo collé sur le visage de Gold Moumoule (coordonnées du buste : 240 × 300) -->
+  <symbol id="dd-poulpo-hat" viewBox="0 0 240 300">
+    <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <g stroke="#1d1512" stroke-width="13">
+        <path d="M98 96 C86 74 70 66 64 52 C60 42 70 36 76 44"/>
+        <path d="M142 96 C154 74 170 66 176 52 C180 42 170 36 164 44"/>
+        <path d="M80 134 C62 146 54 164 58 184 C60 194 72 194 70 184"/>
+        <path d="M160 134 C178 146 186 164 182 184 C180 194 168 194 170 184"/>
+        <path d="M106 160 C100 182 98 204 108 216 C114 222 122 214 114 208"/>
+        <path d="M134 160 C140 182 142 204 132 216 C126 222 118 214 126 208"/>
+      </g>
+      <g stroke="#f39a2b" stroke-width="8.5">
+        <path d="M98 96 C86 74 70 66 64 52 C60 42 70 36 76 44"/>
+        <path d="M142 96 C154 74 170 66 176 52 C180 42 170 36 164 44"/>
+        <path d="M80 134 C62 146 54 164 58 184 C60 194 72 194 70 184"/>
+        <path d="M160 134 C178 146 186 164 182 184 C180 194 168 194 170 184"/>
+        <path d="M106 160 C100 182 98 204 108 216 C114 222 122 214 114 208"/>
+        <path d="M134 160 C140 182 142 204 132 216 C126 222 118 214 126 208"/>
+      </g>
+      <g fill="#ffd9a8" stroke="none">
+        <circle cx="70" cy="58" r="1.8"/><circle cx="170" cy="58" r="1.8"/><circle cx="60" cy="172" r="1.8"/><circle cx="180" cy="172" r="1.8"/><circle cx="101" cy="198" r="1.8"/><circle cx="139" cy="198" r="1.8"/>
+      </g>
+    </g>
+    <g stroke="#1d1512" stroke-width="2.6" stroke-linejoin="round">
+      <ellipse cx="120" cy="118" rx="48" ry="50" fill="#f39a2b"/>
+      <path d="M74 130 C78 154 96 168 120 168 C100 160 86 146 82 124 Z" fill="#d9781c" stroke="none"/>
+      <g fill="#d9781c" stroke="none">
+        <circle cx="98" cy="88" r="5"/><circle cx="124" cy="78" r="4"/><circle cx="146" cy="92" r="5"/><circle cx="90" cy="108" r="3.4"/><circle cx="154" cy="112" r="3.4"/><circle cx="116" cy="96" r="3"/>
+      </g>
+      <circle cx="104" cy="126" r="10.5" fill="#ffffff"/>
+      <circle cx="136" cy="126" r="10.5" fill="#ffffff"/>
+      <circle cx="108" cy="129" r="4.4" fill="#1d1512" stroke="none"/>
+      <circle cx="140" cy="129" r="4.4" fill="#1d1512" stroke="none"/>
+      <path d="M93 125 C96 113 112 113 115 125 Z M125 125 C128 113 144 113 147 125 Z" fill="#f39a2b"/>
+      <ellipse cx="120" cy="150" rx="6" ry="4.6" fill="#6b1e1e"/>
+    </g>
+  </symbol>
+
+  <!-- Poulpo vu de dos, sur la tête de Gold Moumoule à la barre (coordonnées de la scène 400 × 800) -->
+  <symbol id="dd-poulpo-back" viewBox="0 0 400 800">
+    <g stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <g stroke="#1d1512" stroke-width="11">
+        <path d="M74 482 C58 474 52 460 58 450 C62 444 70 448 66 454"/>
+        <path d="M130 482 C146 474 152 460 146 450 C142 444 134 448 138 454"/>
+        <path d="M78 500 C66 520 64 540 72 556 C76 564 86 560 82 552"/>
+        <path d="M94 514 C90 534 92 550 100 562"/>
+        <path d="M110 514 C114 534 112 550 104 562"/>
+        <path d="M126 500 C138 520 140 540 132 556 C128 564 118 560 122 552"/>
+      </g>
+      <g stroke="#f39a2b" stroke-width="7">
+        <path d="M74 482 C58 474 52 460 58 450 C62 444 70 448 66 454"/>
+        <path d="M130 482 C146 474 152 460 146 450 C142 444 134 448 138 454"/>
+        <path d="M78 500 C66 520 64 540 72 556 C76 564 86 560 82 552"/>
+        <path d="M94 514 C90 534 92 550 100 562"/>
+        <path d="M110 514 C114 534 112 550 104 562"/>
+        <path d="M126 500 C138 520 140 540 132 556 C128 564 118 560 122 552"/>
+      </g>
+    </g>
+    <g stroke="#1d1512" stroke-width="2.4">
+      <ellipse cx="102" cy="486" rx="34" ry="31" fill="#f39a2b"/>
+      <path d="M70 492 C74 508 88 516 102 517 C88 508 80 500 76 486 Z" fill="#d9781c" stroke="none"/>
+      <g fill="#d9781c" stroke="none">
+        <circle cx="88" cy="470" r="4"/><circle cx="108" cy="464" r="3.4"/><circle cx="122" cy="478" r="4"/><circle cx="96" cy="490" r="3"/><circle cx="116" cy="498" r="2.6"/>
+      </g>
+    </g>
+  </symbol>
+  <!-- ===================== MANÈGES ===================== -->
+  <!-- Wagon de montagnes russes avec l'équipage, bras levés (couleur via --wagon) -->
+  <symbol id="ride-wagon" viewBox="-44 -66 88 72">
+    <g stroke="#1d1512" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-15 -36 L-21 -58 M-5 -36 L-1 -58 M7 -36 L3 -58 M17 -36 L23 -58" fill="none" stroke-width="3"/>
+      <circle cx="-21" cy="-60" r="3" fill="#f7cba5"/><circle cx="-1" cy="-60" r="3" fill="#f7cba5"/>
+      <circle cx="3" cy="-60" r="3" fill="#f7cba5"/><circle cx="23" cy="-60" r="3" fill="#f7cba5"/>
+      <circle cx="-10" cy="-38" r="9" fill="#f7cba5"/>
+      <path d="M-19 -40 L-20 -48 L-15 -45 L-12 -52 L-8 -46 L-3 -51 L-2 -44 L1 -42 C0 -46 -4 -48 -10 -48 C-16 -48 -19 -45 -19 -40 Z" fill="#4a2a1c"/>
+      <path d="M2 -36 C1 -46 5 -49 12 -49 C19 -49 23 -46 22 -36 L24 -26 L0 -26 Z" fill="#4a2a1c"/>
+      <circle cx="12" cy="-38" r="8.5" fill="#f7cba5"/>
+      <path d="M4 -44 C8 -50 18 -50 21 -42 C16 -46 9 -46 4 -42 Z" fill="#4a2a1c" stroke="none"/>
+      <path d="M5 -42 C3 -36 3 -32 4 -28 M19 -42 C21 -36 21 -32 20 -28" fill="none" stroke="#f5d26b" stroke-width="2.4"/>
+      <circle cx="7" cy="-51" r="3.2" fill="#3fa34d" stroke-width="1.4"/><circle cx="17" cy="-51" r="3.2" fill="#3fa34d" stroke-width="1.4"/>
+      <path d="M-13 -36 q3 3 6 0 M9 -36 q3 3 6 0" fill="none" stroke-width="1.6"/>
+      <path d="M-36 -28 Q-38 -32 -32 -32 L34 -32 Q40 -32 38 -26 L32 -6 Q31 -2 26 -2 L-28 -2 Q-33 -2 -34 -6 Z" style="fill:var(--wagon, #e2432f)"/>
+      <path d="M-34 -18 H36" fill="none" stroke="#fff6e3" stroke-width="3"/>
+      <path d="M-36 -28 Q-38 -32 -32 -32 L-24 -32 L-30 -2 L-28 -2 Q-33 -2 -34 -6 Z" fill="#000" fill-opacity=".18" stroke="none"/>
+      <circle cx="-20" cy="0" r="5.5" fill="#3a3330"/><circle cx="20" cy="0" r="5.5" fill="#3a3330"/>
+      <circle cx="-20" cy="0" r="1.8" fill="#d0bf9d" stroke="none"/><circle cx="20" cy="0" r="1.8" fill="#d0bf9d" stroke="none"/>
+    </g>
+  </symbol>
+
+  <!-- Objet secret : la carte coupe-file (pictogramme d'accessibilité) -->
+  <symbol id="item-card" viewBox="-40 -26 80 52">
+    <g stroke="#1d1512" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="-38" y="-24" width="76" height="48" rx="6" fill="#2c6fb0"/>
+      <rect x="-34" y="-20" width="68" height="40" rx="4" fill="none" stroke="#f2c14e" stroke-width="1.6"/>
+      <rect x="-30" y="-15" width="26" height="30" rx="3" fill="#fff6e3" stroke-width="1.4"/>
+      <circle cx="-17" cy="-9.5" r="2.4" fill="#2c6fb0" stroke="none"/>
+      <path d="M-17 -6 V2 H-11 L-8 8" fill="none" stroke="#2c6fb0" stroke-width="2.4"/>
+      <path d="M-17 -2 H-12" fill="none" stroke="#2c6fb0" stroke-width="2.2"/>
+      <path d="M-21 0 A6.5 6.5 0 1 0 -12 9" fill="none" stroke="#2c6fb0" stroke-width="2"/>
+      <path d="M2 -10 H30 M2 -3 H26 M2 4 H22" fill="none" stroke="#cfe3f5" stroke-width="2.4"/>
+      <path d="M24 10 l1.6 3.2 3.6 .5 -2.6 2.5 .6 3.6 -3.2 -1.7 -3.2 1.7 .6 -3.6 -2.6 -2.5 3.6 -.5 Z" fill="#f2c14e" stroke-width="1"/>
+    </g>
+  </symbol>
+
   <symbol id="sparkle" viewBox="0 0 20 20">
     <path d="M10 0 C11 7 13 9 20 10 C13 11 11 13 10 20 C9 13 7 11 0 10 C7 9 9 7 10 0 Z" fill="#fff6d8" stroke="#1d1512" stroke-width="1.2"/>
   </symbol>
 </svg>
+
+<template id="tpl-doudous"><svg><g>
+  <g class="inked" aria-hidden="true">
+    <path class="k-isl-sand" d="M-30 486 C40 420 360 420 430 486 V820 H-30 Z"/>
+    <path class="k-isl" d="M18 474 C70 404 330 404 384 474 Q200 498 18 474 Z"/>
+    <path class="k-skin-sh ns" d="M-30 486 C40 420 360 420 430 486 L430 500 C360 448 40 448 -30 500 Z" opacity=".35"/>
+    <!-- Palmier -->
+    <path class="k-isl-trunk" d="M346 520 C338 470 344 420 360 376 L350 372 C332 418 326 470 332 520 Z"/>
+    <path class="ln th" d="M354 400 l-14 -4 M350 430 l-15 -3 M346 460 l-15 -2 M343 490 l-14 -1"/>
+    <path class="k-isl-leaf" d="M355 374 C380 350 412 356 428 380 C406 368 382 368 355 374 Z M355 374 C340 340 304 334 282 352 C308 348 332 356 355 374 Z M355 374 C366 340 354 314 330 304 C342 326 348 348 355 374 Z M355 374 C328 372 306 392 300 416 C316 398 334 386 355 374 Z"/>
+    <!-- Tapis rouge royal -->
+    <path class="k-red" d="M168 518 L232 518 L262 830 L138 830 Z"/>
+    <path class="ln th" d="M176 518 L150 830 M224 518 L250 830" style="stroke:var(--gold)"/>
+    <!-- Bannières -->
+    <path class="k-wood" d="M86 410 h6 v100 h-6 z M308 410 h6 v100 h-6 z"/>
+    <path class="k-red" d="M92 414 h34 v40 l-17 -10 l-17 10 z M308 414 h-34 v40 l17 -10 l17 10 z"/>
+    <path class="k-gold th" d="M109 424 l3 6 h6 l-5 4 l2 6 l-6 -4 l-6 4 l2 -6 l-5 -4 h6 z M291 424 l3 6 h6 l-5 4 l2 6 l-6 -4 l-6 4 l2 -6 l-5 -4 h6 z"/>
+    <!-- Coussin royal -->
+    <ellipse class="k-red" cx="200" cy="518" rx="84" ry="12"/>
+    <path class="ln" d="M120 518 h160" style="stroke:var(--gold)" stroke-width="2"/>
+  </g>
+  <use href="#dd-royals" x="108" y="328" width="184" height="192" class="royals"/>
+</g></svg></template>
+
+<template id="tpl-maneges"><svg><g>
+  <g class="inked" aria-hidden="true">
+    <!-- Grand huit au loin, avec looping -->
+    <g transform="translate(0 -6)">
+      <path class="ln th" d="M240 420 V470 M262 384 V470 M284 404 V470 M330 452 V470 M352 418 V470 M374 400 V470" style="stroke:var(--wood-sh)"/>
+      <circle cx="312" cy="414" r="30" fill="none" stroke-width="9"/>
+      <circle cx="312" cy="414" r="30" fill="none" stroke-width="4.5" style="stroke:var(--red)"/>
+      <path d="M214 470 C232 470 244 384 262 382 C280 380 282 440 300 444 M324 444 C344 440 350 396 374 398 C392 400 396 470 420 470" fill="none" stroke-width="9"/>
+      <path d="M214 470 C232 470 244 384 262 382 C280 380 282 440 300 444 M324 444 C344 440 350 396 374 398 C392 400 396 470 420 470" fill="none" stroke-width="4.5" style="stroke:var(--red)"/>
+    </g>
+    <!-- Grande roue -->
+    <g transform="translate(78 404)">
+      <path d="M0 0 L-26 70 M0 0 L26 70" fill="none" stroke-width="5" style="stroke:var(--wood-sh)"/>
+      <g class="ferris">
+        <circle r="54" fill="none" stroke-width="3.4" style="stroke:var(--paper)"/>
+        <circle r="54" fill="none" stroke-width="1.6"/>
+        <path d="M0 -54 V54 M-54 0 H54 M-38 -38 L38 38 M38 -38 L-38 38" fill="none" stroke-width="1.6" style="stroke:var(--paper)"/>
+        <circle r="7" class="k-gold"/>
+      </g>
+      <g class="gondolas">
+        <rect class="k-red" x="-6" y="-62" width="12" height="11" rx="3"/>
+        <rect class="k-gold" x="48" y="-6" width="12" height="11" rx="3"/>
+        <rect class="k-red" x="-6" y="50" width="12" height="11" rx="3"/>
+        <rect class="k-gold" x="-60" y="-6" width="12" height="11" rx="3"/>
+      </g>
+    </g>
+    <path class="k-isl-sand" d="M-30 486 C40 420 360 420 430 486 V820 H-30 Z"/>
+    <path class="k-isl" d="M18 474 C70 404 330 404 384 474 Q200 498 18 474 Z"/>
+    <path class="k-skin-sh ns" d="M-30 486 C40 420 360 420 430 486 L430 500 C360 448 40 448 -30 500 Z" opacity=".35"/>
+    <!-- Guichet -->
+    <g transform="translate(200 506)">
+      <rect class="k-cream" x="-40" y="-56" width="80" height="56" rx="3"/>
+      <rect class="k-ink" x="-24" y="-44" width="48" height="22" rx="3" opacity=".8"/>
+      <path class="k-red" d="M-48 -56 h96 v-12 h-96 z"/>
+      <path class="ln" d="M-32 -68 v12 M-16 -68 v12 M0 -68 v12 M16 -68 v12 M32 -68 v12" stroke-width="6" style="stroke:var(--paper)"/>
+      <path class="k-red" d="M-48 -56 q8 9 16 0 q8 9 16 0 q8 9 16 0 q8 9 16 0 q8 9 16 0 q8 9 16 0"/>
+      <rect class="k-wood" x="-34" y="-90" width="68" height="18" rx="4"/>
+      <text x="0" y="-77" text-anchor="middle" class="booth-text">TICKETS</text>
+    </g>
+    <!-- Les rails du jour -->
+    <g transform="translate(0 -46)">
+    <path class="ln th" d="M8 596 V680 M80 618 V700 M160 642 V720 M240 642 V720 M320 618 V700 M392 596 V680" style="stroke:var(--wood-sh)" stroke-width="3"/>
+    <path d="M-20 584 C10 592 24 598 44 602 C74 610 92 626 118 632 C146 639 172 644 200 644 C228 644 254 639 282 632 C308 626 326 610 356 602 C376 598 390 592 420 584" fill="none" stroke-width="10"/>
+    <path d="M-20 584 C10 592 24 598 44 602 C74 610 92 626 118 632 C146 639 172 644 200 644 C228 644 254 639 282 632 C308 626 326 610 356 602 C376 598 390 592 420 584" fill="none" stroke-width="5.5" style="stroke:var(--red)"/>
+    <path d="M-20 584 C10 592 24 598 44 602 C74 610 92 626 118 632 C146 639 172 644 200 644 C228 644 254 639 282 632 C308 626 326 610 356 602 C376 598 390 592 420 584" fill="none" stroke-width="1.5" stroke-dasharray="3 7" style="stroke:var(--paper)"/>
+    </g>
+  </g>
+</g></svg></template>
 
 <template id="tpl-musique"><svg><g>
   <!-- Île -->
@@ -1059,10 +1543,24 @@ const ISLANDS = [
     id: 'musique', name: 'Île de la Musique', first: 1, last: 5, ready: true,
     teaser: 'Une mélodie flotte sur l’eau. Quelqu’un a laissé la musique allumée…',
     arrive: 'Terre en vue ! Ça grésille là-bas, comme un vieux juke-box.',
-    hint: 'Chaque jour, un nouveau vinyle sort du sable.'
+    hint: 'Chaque jour, un nouveau vinyle sort du sable.',
+    spot: 'vinyl', label: 'Juke-box', noun: 'Ce vinyle-là sort du sable'
   },
-  { id: 'doudous', name: 'Île des Doudous', first: 6, last: 10, ready: false, teaser: 'Des petites voix rigolent derrière les palmiers.' },
-  { id: 'maneges', name: 'Île des Manèges', first: 11, last: 15, ready: false, teaser: 'Au loin, des cris de joie. Ou de terreur.' },
+  {
+    id: 'doudous', name: 'Île des Doudous', first: 6, last: 10, ready: true,
+    teaser: 'Des petites voix rigolent derrière les palmiers.',
+    arrive: 'L’Île des Doudous. Leurs Majestés Cochonou et Vavache vous attendent.',
+    hint: 'Chaque jour, le couple royal présente un nouveau sujet.',
+    spot: 'doudou', label: 'Audience royale', noun: 'Ce sujet sera présenté'
+  },
+  {
+    id: 'maneges', name: 'Île des Manèges', first: 11, last: 15, ready: true,
+    teaser: 'Au loin, des cris de joie. Ou de terreur. Difficile à dire.',
+    arrive: 'L’Île des Manèges. Ici, on a le droit de crier.',
+    hint: 'Chaque jour, un nouveau wagon arrive en gare. Du plus petit… au plus fou.',
+    spot: 'wagon', label: 'Fiche technique', noun: 'Ce wagon arrive en gare',
+    gate: { day: 11, item: 'carte' }
+  },
   { id: 'voyages', name: 'Île des Souvenirs de voyage', first: 16, last: 20, ready: false, teaser: 'Une île qui sent la valise et le sable chaud.' },
   { id: 'gourmandise', name: 'Île de la Gourmandise', first: 21, last: 25, ready: false, teaser: 'Ça sent bon jusqu’ici. Le cuistot a faim.' }
 ];
@@ -1076,6 +1574,114 @@ const DAYS = {
   3: { kind: 'song', title: 'Les gens qui doutent', artist: 'Anne Sylvestre', note: 'La douceur de la route qu’on commence ensemble.', link: ytm('M4fyOY7O0YI') },
   4: { kind: 'song', title: 'Pour la fin du monde', artist: 'Vilk · TFK', note: 'Pour chanter à tue-tête dans la voiture.', link: ytm('jTY3Aae5yQo') },
   5: { kind: 'song', title: 'We Are!', artist: 'One Piece · avec les paroles', note: 'Pour chanter à tue-tête dans le salon.', link: ytm('IHhNTt3oxtY') }
+};
+
+/* Île des Manèges : un manège par jour, du plus « sage » au plus fou (données sourcées) */
+const RIDES = {
+  11: { title: 'Silver Star', sub: 'Europa-Park · Allemagne', color: '#9fb0b8', profile: 'silver',
+    record: 'La plus haute d’Europa-Park', recordSub: '4ᵉ plus haute montagne russe d’Europe',
+    stats: [['Hauteur', 73, 'm'], ['Vitesse max', 127, 'km/h'], ['Longueur', 1620, 'm']],
+    sources: 'Wikipédia · europapark.de · RCDB' },
+  12: { title: 'Voltron Nevera', sub: 'Europa-Park · Allemagne', color: '#2c9fb0', profile: 'voltron',
+    record: 'Record du monde : le lancement le plus raide', recordSub: 'Propulsé à 105°, plus que la verticale',
+    stats: [['Lancement', 105, '°'], ['Inversions', 7, ''], ['Lancements', 4, ''], ['Apesanteur', 2.2, 's'], ['Longueur', 1385, 'm'], ['Vitesse max', 100, 'km/h']],
+    sources: 'europapark.de · MACK Rides' },
+  13: { title: 'Furius Baco', sub: 'PortAventura Park · Espagne', color: '#8e2f4a', profile: 'furius',
+    record: '0 à 135 km/h en 3,5 secondes', recordSub: '3ᵉ montagne russe la plus rapide d’Europe',
+    stats: [['Vitesse max', 135, 'km/h'], ['0 → 135 km/h', 3.5, 's'], ['Force', 4.7, 'G'], ['Longueur', 850, 'm']],
+    sources: 'Wikipédia · portaventuraworld.com · RCDB' },
+  14: { title: 'Shambhala', sub: 'PortAventura Park · Espagne', color: '#e7b54a', profile: 'shambhala',
+    record: '3ᵉ plus haute d’Europe', recordSub: 'Juste derrière Red Force et Hyperion',
+    stats: [['Hauteur', 76, 'm'], ['Chute', 78, 'm'], ['Vitesse max', 134, 'km/h'], ['Longueur', 1564, 'm']],
+    sources: 'Wikipédia · RCDB' },
+  15: { title: 'Red Force', sub: 'Ferrari Land · PortAventura World', color: '#e2432f', profile: 'redforce',
+    record: 'La plus haute et la plus rapide d’Europe', recordSub: 'Le grand final',
+    stats: [['Hauteur', 112, 'm'], ['Vitesse max', 180, 'km/h'], ['0 → 180 km/h', 5, 's']],
+    sources: 'Wikipédia · RCDB' }
+};
+const ANECDOTE_SLOT = '[Votre souvenir sur ce manège : qui a crié, qui a eu peur, ce que vous avez dit en descendant…]';
+const ANECDOTES = {
+  11: 'Entre deux rides de Silver Star, une glace !',
+  12: 'J’entends encore les bruits d’électricité de la file d’attente…',
+  13: 'Mal de tête garanti.',
+  14: 'Coup de cœur en apesanteur.',
+  15: 'Et un téton qui s’échappe, un !'
+};
+for (const [day, r] of Object.entries(RIDES)) DAYS[day] = { kind: 'ride', anecdote: ANECDOTES[day] || ANECDOTE_SLOT, ...r };
+/* Objet secret de l'Île des Manèges, disponible dès le premier jour de l'île */
+const SECRETS = {
+  maneges: { id: 'carte', hidden: [350, 494], shown: [200, 384], title: 'La Carte Coupe-File', sub: 'Objet secret · rareté légendaire' }
+};
+let poulpoFlewNow = false;
+const WAGON_POS = [[44, 554], [118, 584], [200, 596], [282, 584], [356, 554]];
+/* Tracés d'après les plans fournis par Emmie (vue de côté ou vue de dessus, stylisés) */
+const PROFILES = {
+  silver: { view: 'side', vb: '-6 -64 332 176', ground: 107,
+    d: 'M312 106 L292 106 L196 10 C192 4 186 4 182 10 C172 34 164 88 148 102 C140 108 128 108 120 100 C104 82 100 28 86 26 C72 24 64 44 66 60 C68 80 96 104 128 106 C152 108 178 34 204 26 C220 22 226 64 238 92 C244 106 252 104 250 92 C246 70 232 44 222 44 C206 44 200 104 230 106 L262 106 C282 106 300 96 300 80 C300 64 290 58 282 62 C272 68 276 92 266 102 C256 112 190 104 168 88 C158 80 150 84 140 72 C126 58 104 58 92 74 C80 90 62 84 50 80 C34 74 10 84 8 92 C6 102 30 105 64 106 L292 106' },
+  redforce: { view: 'side', vb: '-6 -6 332 122', ground: 112,
+    d: 'M0 112 L104 112 C124 112 130 108 132 70 L134 14 C135 2 152 2 153 14 L155 70 C157 108 164 112 184 112 L320 112' },
+  furius: { view: 'top', vb: '290 690 630 630', station: 'M430 880 L540 941',
+    d: 'M430 880 L860 1120 C895 1140 900 1210 860 1260 C820 1300 740 1290 700 1260 C650 1220 620 1170 580 1150 C540 1130 505 1100 510 1060 C515 1020 560 995 610 975 C640 962 640 940 620 925 L440 760 C400 720 340 710 318 750 C300 790 330 840 380 860 Z' },
+  shambhala: { view: 'top', vb: '300 720 600 600', station: 'M825 1092 L832 1040',
+    d: 'M825 1092 C825 1105 815 1108 800 1108 L560 1125 C520 1128 480 1170 440 1195 L370 1240 C340 1258 330 1285 355 1288 C380 1290 390 1268 380 1250 C370 1232 420 1210 470 1185 L650 1095 L825 870 C840 850 860 790 850 760 C842 738 820 742 822 765 C824 800 838 840 840 880 L832 1040 Z' },
+  voltron: { view: 'top', vb: '200 880 780 440', station: 'M330 1262 L420 1265',
+    d: 'M420 1265 L320 1262 C250 1260 215 1232 240 1222 C265 1212 300 1240 318 1232 C340 1222 322 1188 345 1172 C368 1160 378 1196 360 1206 C345 1214 340 1190 380 1176 L720 1010 C740 1000 770 990 765 965 C758 942 720 950 722 975 C724 990 760 990 800 970 L905 915 C930 902 950 940 938 958 C928 972 900 978 860 1000 L800 1032 C780 1044 790 1060 770 1060 C748 1060 752 1040 770 1036 C790 1032 760 1060 720 1080 L690 1095 C665 1108 660 1118 680 1112 L700 1104 C720 1096 700 1092 680 1100 L380 1230 C360 1240 380 1262 420 1265 Z' }
+};
+let rideAnim = 0;
+
+/* Île des Doudous : Leurs Majestés présentent un sujet par jour */
+const L = (who, text) => ({ who, text });
+const DOUDOUS = {
+  6: { id: 'cracrab', title: 'Cracrab', sub: 'Crabe · baptisé par Gold Moumoule', score: 1, why: 'Un crabe. Donc Cracrab. Réflexion : 0,4 seconde.', lines: [
+    L('vavache', 'Oyez, oyez, moussaillons ! Bienvenue au Royaume des Doudous.'),
+    L('cochonou', 'Nous sommes Cochonou et Vavache, souverains de cette île. Oui, ensemble. Oui, c’est l’amour.'),
+    L('vavache', 'Chaque jour, nous vous présentons un de nos fidèles sujets. Aujourd’hui : un crabe.'),
+    L('cochonou', 'Et devinez comment Gold Moumoule l’a appelé…'),
+    L('sujet', 'Cracrab. Je m’appelle Cracrab. Je marche de travers, mais j’assume.'),
+    L('vavache', 'Silver Moumoulette trouve ça nul. Nous, on trouve ça… royal.')
+  ] },
+  7: { id: 'mouettouette', title: 'Mouettouette', sub: 'Mouette · baptisée par Gold Moumoule', score: 2, why: 'Un vrai effort sur le « touette ».', lines: [
+    L('cochonou', 'Deuxième audience ! Faites place à la gardienne du ciel.'),
+    L('sujet', 'Mouette. Touette. Mouettouette. Le nom est long, mais je vole vite.'),
+    L('vavache', 'Elle surveille le port, vole les frites et juge tout le monde.'),
+    L('sujet', 'Surtout les noms de doudous.'),
+    L('cochonou', 'Elle a raison. Mais on ne le dit pas trop fort.')
+  ] },
+  8: { id: 'requinquin', title: 'Requinquin', sub: 'Requin · baptisé par Gold Moumoule', score: 3, why: 'Le « quin » le rend tout requinqué.', lines: [
+    L('vavache', 'Attention, sujet dangereux. Très dangereux.'),
+    L('sujet', 'GRRR… Pardon. Bonjour. Je suis Requinquin.'),
+    L('cochonou', 'Il a des dents, mais il n’a jamais mordu personne. Il préfère les câlins.'),
+    L('sujet', 'Et les sardines. Mais surtout les câlins.'),
+    L('vavache', 'Requin… quin. Gold Moumoule a encore frappé.')
+  ] },
+  9: { id: 'baleinus', title: 'Baleinus', sub: 'Baleine · baptisée par Gold Moumoule', score: 4, why: 'Un nom en « -us ». Très chic, presque latin.', lines: [
+    L('cochonou', 'Silence dans les rangs : voici le plus grand de nos sujets.'),
+    L('sujet', 'Pffffffuuuuh. (Ça, c’est mon jet d’eau. Je dis bonjour comme ça.)'),
+    L('vavache', 'Baleinus parle lentement, nage lentement, réfléchit lentement.'),
+    L('sujet', 'Mais je fais les meilleurs câlins de tout l’océan.'),
+    L('cochonou', 'Un nom en « -us ». Gold Moumoule se surpasse.')
+  ] },
+  10: { id: 'poulpo', mystery: true, title: 'Le visiteur mystère', sub: 'Origine : inconnue', realName: 'Poulpo', revealSub: 'Poulpe · le revenant', score: 1, why: 'Poulpe, Poulpo. Un grand classique.', lines: [
+    L('vavache', 'Moussaillons… une silhouette sort de l’eau.'),
+    L('cochonou', 'Huit bras… un regard étrange… Ce ne serait pas…'),
+    L('sujet', 'Si. C’est moi. Poulpo. Je suis revenu.'),
+    L('vavache', 'Poulpo ! On ne t’avait plus vu depuis 2022 ! Où étais-tu passé ?'),
+    L('sujet', 'Sur une étagère, tout là-haut, plein de poussière.'),
+    L('sujet', 'De là-haut, j’ai tout vu : les disputes, les câlins, les nuits réparatrices, les mots doux, les papouilles.'),
+    L('vavache', 'Et alors ?'),
+    L('sujet', 'C’était tendre.'),
+    L('cochonou', 'Et que vas-tu faire, maintenant que tu es redescendu ?'),
+    L('sujet', 'Ce que je fais de mieux.'),
+    L('narration', 'Poulpo saute sur le visage de Gold Moumoule. Et ne le lâche plus.'),
+    L('poulpo-voix', 'Bonjouuuuuuur les enfants, je vous avais manqué ?? C’est moi le capitaine maintenant ! En route vers la prochaine île !!'),
+    L('vavache', 'Et voilà. Comme au bon vieux temps.')
+  ] }
+};
+for (const [day, d] of Object.entries(DOUDOUS)) DAYS[day] = { kind: 'doudou', ...d };
+const DOUDOU_POS = [[54, 560], [120, 604], [200, 616], [280, 604], [346, 560]];
+const SPEAKERS = {
+  vavache: { name: 'Vavache', art: 'dd-vavache', side: 'left' },
+  cochonou: { name: 'Cochonou', art: 'dd-cochonou', side: 'left' }
 };
 
 const VINYL_COLORS = ['var(--red)', 'var(--gold)', 'var(--sea1)', 'var(--frog)', 'var(--crow-hl)'];
@@ -1108,10 +1714,14 @@ const frDay = d => d === 1 ? '1er décembre' : `${d} décembre`;
    État persistant
    ========================================================= */
 const STORAGE_KEY = 'pirates-avent';
-const freshState = () => ({ schemaVersion: 1, seen: [] });
+const freshState = () => ({ schemaVersion: 1, seen: [], found: [] });
 function migrate(raw) {
   if (!raw || raw.schemaVersion !== 1 || !Array.isArray(raw.seen)) return freshState();
-  return { schemaVersion: 1, seen: raw.seen.filter(n => Number.isInteger(n) && n >= 1 && n <= 25) };
+  return {
+    schemaVersion: 1,
+    seen: raw.seen.filter(n => Number.isInteger(n) && n >= 1 && n <= 25),
+    found: Array.isArray(raw.found) ? raw.found.filter(f => typeof f === 'string') : []
+  };
 }
 function loadState() {
   try { const s = localStorage.getItem(STORAGE_KEY); return s ? migrate(JSON.parse(s)) : freshState(); }
@@ -1266,7 +1876,7 @@ const today = readToday(location.search);
 let opened = unlockedDays(today);
 const welcomeScene = $('#scene-welcome');
 let currentIsland = -1;
-let state = loadState();
+let state = PREVIEW ? freshState() : loadState(); // version test : on repart de zéro à chaque ouverture
 let phase = 'welcome';
 let busy = false;
 let target = -1;
@@ -1326,6 +1936,26 @@ $('#embark').addEventListener('click', () => {
 /* =========================================================
    Scène en mer
    ========================================================= */
+function renderIsles() {
+  const box = $('#isles');
+  const avail = ISLANDS.map((isl, i) => isl.ready && isl.first <= opened ? i : -1).filter(i => i >= 0);
+  box.hidden = avail.length < 2;
+  box.replaceChildren(el('span', { class: 'isles-label', text: 'Escales' }));
+  ISLANDS.forEach((isl, i) => {
+    const b = el('button', { type: 'button', 'aria-label': isl.name, 'aria-pressed': String(i === target), text: String(i + 1) });
+    b.disabled = !avail.includes(i);
+    b.addEventListener('click', () => {
+      if (busy || i === target) return;
+      target = i;
+      phase = 'sea';
+      setApproach(0);
+      say(`Cap sur l’escale ${i + 1}`, ISLANDS[i].teaser);
+      setAct('Tourner la barre', 'i-wheel');
+      renderIsles();
+    });
+    box.append(b);
+  });
+}
 function showSea() {
   phase = 'sea';
   setApproach(0);
@@ -1343,11 +1973,13 @@ function showSea() {
     say(kicker, ISLANDS[target].teaser);
   }
   setAct('Tourner la barre', 'i-wheel');
+  renderIsles();
 }
 
 async function sail() {
   busy = true;
   setAct('On avance…', 'i-wheel', true);
+  $('#isles').hidden = true;
   say('En route', 'Le vent gonfle la voile…');
   wheel.classList.remove('spin'); void wheel.getBBox(); wheel.classList.add('spin');
   if ('vibrate' in navigator) { try { navigator.vibrate(30); } catch { /* non supporté */ } }
@@ -1404,8 +2036,130 @@ function spotStatus(day) {
 
 function buildSpots(isl) {
   spotsG.replaceChildren();
+  const sec = SECRETS[isl.id];
+  if (sec && opened >= isl.first) {
+    const found = state.found.includes(sec.id);
+    const [sx, sy] = found ? sec.shown : sec.hidden;
+    const g = mk(spotsG, 'g', { class: `spot secret ${found ? 'found' : 'hidden-item'}`, transform: `translate(${sx} ${sy})`, tabindex: '0', role: 'button', 'aria-label': found ? sec.title : 'Un objet brille dans le sable' });
+    const inner = mk(g, 'g', { class: 'spot-inner' });
+    if (found) {
+      mk(inner, 'circle', { r: 56, fill: 'url(#g-glow)', class: 'halo' });
+      mk(inner, 'rect', { x: -46, y: -32, width: 92, height: 64, fill: '#000', 'fill-opacity': 0 });
+      mk(inner, 'rect', { x: -44, y: -30, width: 88, height: 60, rx: 12, class: 'ring' });
+      mk(inner, 'use', { href: '#item-card', x: -40, y: -26, width: 80, height: 52, class: 'secret-card' });
+      mk(inner, 'use', { href: '#sparkle', class: 'sparkle-s', x: 30, y: -36, width: 18, height: 18 });
+    } else {
+      mk(inner, 'circle', { r: 17, fill: 'url(#g-glow)', class: 'halo' });
+      mk(inner, 'rect', { x: -22, y: -22, width: 44, height: 44, fill: '#000', 'fill-opacity': 0 });
+      mk(inner, 'rect', { x: -18, y: -14, width: 36, height: 28, rx: 8, class: 'ring' });
+      mk(inner, 'use', { href: '#item-card', x: -10, y: -7, width: 20, height: 13, class: 'secret-card tiny', transform: 'rotate(-18)' });
+      mk(inner, 'use', { href: '#sparkle', class: 'sparkle-s', x: 6, y: -16, width: 10, height: 10 });
+    }
+    const open = () => {
+      lastSpot = g;
+      if (!found) {
+        state = { ...state, found: [...state.found, sec.id] };
+        saveState();
+        sheet.addEventListener('close', () => {
+          buildSpots(isl);
+          islHint.textContent = 'La Carte Coupe-File est à vous ! Plus de file d’attente : le 11 décembre est débloqué.';
+        }, { once: true });
+      }
+      openSecret(sec);
+    };
+    g.addEventListener('click', open);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  }
   for (let day = isl.first; day <= isl.last; day++) {
-    const k = day - isl.first;
+    if (isl.spot === 'wagon') buildWagonSpot(day, day - isl.first);
+    else if (isl.spot === 'doudou') buildDoudouSpot(day, day - isl.first);
+    else buildVinylSpot(day, day - isl.first);
+  }
+}
+function wireSpot(g, day) {
+  const open = () => onSpot(day, g);
+  g.addEventListener('click', open);
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+}
+function buildWagonSpot(day, k) {
+  const [x, y] = WAGON_POS[k];
+  const st = spotStatus(day);
+  const d = DAYS[day];
+  const g = mk(spotsG, 'g', { class: `spot ${st}`, transform: `translate(${x} ${y})`, tabindex: '0', role: 'button' });
+  g.setAttribute('aria-label', st === 'locked' ? `Wagon du ${frDay(day)}, pas encore arrivé` : `${d.title}, manège du ${frDay(day)}${st === 'today' ? ', nouveau' : ''}`);
+  const inner = mk(g, 'g', { class: 'spot-inner' });
+  mk(inner, 'rect', { x: -42, y: -70, width: 84, height: 102, fill: '#000', 'fill-opacity': 0 });
+  mk(inner, 'rect', { x: -40, y: -68, width: 80, height: 98, rx: 14, class: 'ring' });
+  const w = mk(inner, 'use', { href: '#ride-wagon', x: -38, y: -60, width: 76, height: 62, class: 'wagon' });
+  w.style.setProperty('--wagon', st === 'locked' ? '#c9d3d1' : d.color);
+  const lock = mk(inner, 'svg', { class: 'lock', x: -9, y: -30, width: 18, height: 18, viewBox: '0 0 24 24' });
+  mk(lock, 'use', { href: '#i-lock', fill: 'currentColor' });
+  mk(inner, 'rect', { class: 'tag', x: -24, y: 12, width: 48, height: 18, rx: 4 });
+  mk(inner, 'text', { class: 'tag-text', x: 0, y: 25 }).textContent = `${day} déc.`;
+  mk(inner, 'use', { href: '#sparkle', class: 'sparkle-s', x: 18, y: -72, width: 18, height: 18 });
+  if (isGated(day) && st !== 'locked') {
+    const q = mk(inner, 'g', { class: 'queue-sign', transform: 'translate(0 -86)' });
+    mk(q, 'path', { d: 'M0 8 V22', stroke: 'var(--ink)', 'stroke-width': 2.4 });
+    mk(q, 'rect', { x: -22, y: -10, width: 44, height: 20, rx: 4, fill: 'var(--ink)' });
+    mk(q, 'text', { x: 0, y: 5, class: 'queue-text' }).textContent = '2 h';
+  }
+  wireSpot(g, day);
+}
+function isGated(day) {
+  const isl = ISLANDS[islandOfDay(day)];
+  return !!(isl.gate && isl.gate.day === day && !state.found.includes(isl.gate.item));
+}
+function openQueue(day) {
+  $('#sheet-kind').textContent = `${frDay(day)} · ${DAYS[day].title}`;
+  $('#sheet-title').textContent = 'Temps d’attente : 2 h';
+  $('#sheet-sub').textContent = 'Le parc ferme dans 1 h.';
+  const art = $('#sheet-art');
+  const clock = document.createElementNS(NS, 'svg');
+  clock.setAttribute('viewBox', '-30 -30 60 60');
+  clock.setAttribute('class', 'avatar big');
+  clock.setAttribute('aria-hidden', 'true');
+  mk(clock, 'circle', { r: 26, fill: 'var(--paper)', stroke: 'var(--ink)', 'stroke-width': 3 });
+  mk(clock, 'path', { d: 'M0 -16 V0 L11 7', fill: 'none', stroke: 'var(--red)', 'stroke-width': 3.4, 'stroke-linecap': 'round', class: 'clock-hand' });
+  mk(clock, 'circle', { r: 2.6, fill: 'var(--ink)' });
+  art.replaceChildren(clock);
+  art.hidden = false;
+  $('#sheet-body').replaceChildren(
+    el('div', { class: 'record-banner queue' }, el('span', { class: 'record-kicker', text: 'File d’attente' }), el('strong', { text: 'Trouve un autre moyen…' }), el('span', { text: 'Deux heures d’attente, une heure avant la fermeture. Le calcul est vite fait.' })),
+    el('p', { class: 'lede', text: 'Psst… un objet légendaire traîne quelque part sur l’île. Ouvre l’œil.' })
+  );
+  sheet.showModal();
+  sheet.scrollTop = 0;
+}
+function buildDoudouSpot(day, k) {
+  const [x, y] = DOUDOU_POS[k];
+  const st = spotStatus(day);
+  const d = DAYS[day];
+  const g = mk(spotsG, 'g', { class: `spot ${st}`, transform: `translate(${x} ${y})`, tabindex: '0', role: 'button' });
+  g.setAttribute('aria-label', st === 'locked' ? `Sujet du ${frDay(day)}, encore caché` : `${d.mystery ? 'Sujet mystère' : d.title}, sujet du ${frDay(day)}${st === 'today' ? ', nouveau' : ''}`);
+  const inner = mk(g, 'g', { class: 'spot-inner' });
+  mk(inner, 'rect', { x: -38, y: -78, width: 76, height: 106, fill: '#000', 'fill-opacity': 0 });
+  mk(inner, 'rect', { x: -36, y: -76, width: 72, height: 102, rx: 14, class: 'ring' });
+  const hiddenSubject = st === 'locked' || (d.mystery && st !== 'seen');
+  const gone = d.mystery && st === 'seen';
+  const hot = d.mystery && st === 'today';
+  if (hiddenSubject || gone) {
+    if (hot) mk(inner, 'circle', { cx: 0, cy: -26, r: 46, fill: 'url(#g-glow)', class: 'halo' });
+    if (hot) mk(inner, 'circle', { cx: 0, cy: -26, r: 30, class: 'halo-ring' });
+    const m = mk(inner, 'g', { class: 'inked' });
+    mk(m, 'path', { class: 'k-isl-sand', d: 'M-30 0 C-26 -30 26 -30 30 0 Z' });
+    if (hiddenSubject) mk(m, 'text', { x: 0, y: hot ? -10 : -6, class: hot ? 'mystery hot' : 'mystery' }).textContent = '?';
+  } else {
+    mk(inner, 'use', { href: `#dd-${d.id}`, x: -42.5, y: -72, width: 85, height: 77, class: 'plush' });
+  }
+  const lock = mk(inner, 'svg', { class: 'lock', x: -9, y: -44, width: 18, height: 18, viewBox: '0 0 24 24' });
+  mk(lock, 'use', { href: '#i-lock', fill: 'currentColor' });
+  mk(inner, 'rect', { class: 'tag', x: -24, y: 4, width: 48, height: 18, rx: 4 });
+  const txt = mk(inner, 'text', { class: 'tag-text', x: 0, y: 17 });
+  txt.textContent = `${day} déc.`;
+  mk(inner, 'use', { href: '#sparkle', class: 'sparkle-s', x: 16, y: -78, width: 18, height: 18 });
+  wireSpot(g, day);
+}
+function buildVinylSpot(day, k) {
     const [x, y] = VINYL_POS[k];
     const st = spotStatus(day);
     const g = mk(spotsG, 'g', { class: `spot ${st}`, transform: `translate(${x} ${y})`, tabindex: '0', role: 'button' });
@@ -1427,17 +2181,15 @@ function buildSpots(isl) {
     const txt = mk(inner, 'text', { class: 'tag-text', x: 0, y: 45 });
     txt.textContent = `${day} déc.`;
     mk(inner, 'use', { href: '#sparkle', class: 'sparkle-s', x: 14, y: -38, width: 18, height: 18 });
-    const open = () => onSpot(day, g);
-    g.addEventListener('click', open);
-    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-  }
+    wireSpot(g, day);
 }
 
 function onSpot(day, g) {
   if (day > opened) {
-    islHint.textContent = `Ce vinyle-là sort du sable le ${frDay(day)}. Patience, moussaillon !`;
+    islHint.textContent = `${ISLANDS[islandOfDay(day)].noun} le ${frDay(day)}. Patience, moussaillon !`;
     return;
   }
+  if (isGated(day)) { lastSpot = g; openQueue(day); return; }
   openSheet(day);
   lastSpot = g;
   if (!state.seen.includes(day)) {
@@ -1446,6 +2198,20 @@ function onSpot(day, g) {
   }
   g.classList.remove('today');
   g.classList.add('seen');
+  if (day === 10) sheet.addEventListener('close', () => { updatePoulpo(); islHint.textContent = 'Poulpo s’est collé sur le visage du capitaine. Il ne compte pas en descendre.'; }, { once: true });
+}
+
+/* Poulpo, une fois présenté, reste sur la tête de Gold Moumoule */
+function poulpoOnHead() {
+  return opened >= 10 && state.seen.includes(10) && !(opened >= 11 && state.seen.includes(11));
+}
+function updatePoulpo() {
+  const on = poulpoOnHead();
+  for (const [id, parent, href, width, height] of [['poulpo-hat', '#bust-axel', '#dd-poulpo-hat', 240, 300], ['poulpo-back', '#axel-back', '#dd-poulpo-back', 400, 800]]) {
+    const n = document.getElementById(id);
+    if (on && !n) mk($(parent), 'use', { id, href, x: 0, y: 0, width, height });
+    else if (!on && n) n.remove();
+  }
 }
 
 $('#back').addEventListener('click', () => {
@@ -1484,6 +2250,207 @@ const RENDER = {
     else body.append(el('p', { class: 'todo', text: '[Lien d’écoute à venir]' }));
   }
 };
+RENDER.doudou = (body, d, day, art) => {
+  const subjectArt = 'dd-' + d.id;
+  art.append(avatar(d.mystery ? 'dd-mystere' : subjectArt, 'big'));
+  const dlg = el('div', { class: 'dlg' });
+  let climax = null;
+  for (const { who, text } of d.lines) {
+    if (who === 'narration') {
+      dlg.append(el('p', { class: 'dlg-narr', text }));
+      if (d.mystery) { climax = facePanel(); dlg.append(climax); }
+      continue;
+    }
+    const subjectName = who === 'poulpo-voix' ? `${d.realName} (voix bizarre)` : (d.realName || d.title);
+    const sp = SPEAKERS[who] || { name: subjectName, art: subjectArt, side: 'right' };
+    const bubble = el('div', { class: 'bubble' + (who === 'poulpo-voix' ? ' weird' : '') }, el('span', { class: 'who', text: sp.name }), el('span', { text }));
+    dlg.append(el('div', { class: `line ${sp.side}` }, avatar(sp.art), bubble));
+  }
+  const fill = el('span');
+  const meter = el('div', { class: 'meter', role: 'img', 'aria-label': `Originalité du nom : ${d.score} sur 10` }, fill);
+  body.append(dlg, el('div', { class: 'name-card' },
+    el('p', { class: 'meter-label' }, el('span', { text: 'Originalité du nom' }), el('span', { text: `${d.score} / 10` })),
+    meter,
+    el('p', { class: 'why', text: d.why })
+  ));
+  requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = `${Math.max(4, d.score * 10)}%`; }));
+  if (climax) {
+    const io = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return;
+      art.replaceChildren(avatar(subjectArt, 'big reveal'));
+      $('#sheet-title').textContent = d.realName;
+      $('#sheet-sub').textContent = d.revealSub;
+      io.disconnect();
+    }, { root: sheet, threshold: .5 });
+    io.observe(climax);
+    sheet.addEventListener('close', () => io.disconnect(), { once: true });
+  }
+};
+/* Case manga : Poulpo collé sur le visage de Gold Moumoule */
+function facePanel() {
+  const s = document.createElementNS(NS, 'svg');
+  s.setAttribute('viewBox', '-30 -40 300 330');
+  s.setAttribute('class', 'face-panel');
+  s.setAttribute('role', 'img');
+  s.setAttribute('aria-label', 'Poulpo collé sur le visage de Gold Moumoule');
+  mk(s, 'rect', { x: -30, y: -40, width: 300, height: 330, class: 'panel1' });
+  rays(mk(s, 'g'), 120, 120, 70, 150, 190, 'focus1');
+  mk(s, 'use', { href: '#bust-axel' });
+  mk(s, 'use', { href: '#dd-poulpo-hat', x: 0, y: 0, width: 240, height: 300 });
+  const t = mk(s, 'text', { x: 262, y: 22, class: 'sfx', 'font-size': 42, 'text-anchor': 'end' });
+  t.textContent = 'ペタッ!';
+  return s;
+}
+RENDER.ride = (body, d, day, art) => {
+  const a = avatar('ride-wagon', 'big');
+  a.style.setProperty('--wagon', d.color);
+  art.append(a);
+  body.append(el('div', { class: 'record-banner' }, el('span', { class: 'record-kicker', text: 'Record' }), el('strong', { text: d.record }), el('span', { text: d.recordSub })));
+  // Le travelling : le wagon parcourt la silhouette du manège
+  const P = PROFILES[d.profile];
+  const [vx, vy, vw] = P.vb.split(' ').map(Number);
+  const k = vw / 332;
+  const s = document.createElementNS(NS, 'svg');
+  s.setAttribute('viewBox', P.vb);
+  s.setAttribute('class', 'ride-track ' + P.view);
+  s.setAttribute('aria-hidden', 'true');
+  const NS_STROKE = { 'vector-effect': 'non-scaling-stroke' };
+  if (P.view === 'side') mk(s, 'path', { d: `M${vx} ${P.ground + 2} H${vx + vw}`, class: 'rail-ground', ...NS_STROKE });
+  const supports = mk(s, 'g', { class: 'rail-supports' });
+  const path = mk(s, 'path', { d: P.d, class: 'rail-shape', ...NS_STROKE });
+  mk(s, 'path', { d: P.d, class: 'rail-top', ...NS_STROKE });
+  if (P.station) mk(s, 'path', { d: P.station, class: 'rail-station', ...NS_STROKE });
+  const cart = mk(s, 'g', { class: 'rail-cart' });
+  const cartBody = mk(cart, 'g', { transform: `scale(${R(k)})` });
+  const withPoulpo = d.profile === 'silver' && poulpoOnHead();
+  let headPoulpo = null;
+  if (P.view === 'side') {
+    mk(cartBody, 'use', { href: '#ride-wagon', x: -14, y: -24, width: 28, height: 23 }).style.setProperty('--wagon', d.color);
+    if (withPoulpo) {
+      headPoulpo = mk(cartBody, 'g', { class: 'head-poulpo' });
+      mk(headPoulpo, 'path', { d: 'M-6 -17 q-1 3 -3 4 M-3 -16 q0 3 -1 5 M0 -16 q1 3 2 4', fill: 'none', stroke: '#f39a2b', 'stroke-width': 1.6, 'stroke-linecap': 'round' });
+      mk(headPoulpo, 'ellipse', { cx: -3, cy: -19.5, rx: 4.2, ry: 3.6, fill: '#f39a2b', stroke: '#1d1512', 'stroke-width': .8 });
+    }
+  } else {
+    const c = mk(cartBody, 'rect', { x: -11, y: -6.5, width: 22, height: 13, rx: 4, stroke: '#1d1512', 'stroke-width': 2 });
+    c.style.fill = d.color;
+    mk(cartBody, 'circle', { cx: -3.5, cy: -1, r: 3.4, fill: '#4a2a1c', stroke: '#1d1512', 'stroke-width': 1 });
+    mk(cartBody, 'circle', { cx: 4.5, cy: -1, r: 3.4, fill: '#4a2a1c', stroke: '#1d1512', 'stroke-width': 1 });
+  }
+  const caption = el('p', { class: 'view-label', text: P.view === 'side' ? 'Le tracé · vue de côté' : 'Le tracé · vue de dessus' });
+  body.append(s, caption);
+  const grid = el('dl', { class: 'ride-stats' });
+  const nums = d.stats.map(([label, value, unit]) => {
+    const n = el('span', { text: '0' });
+    grid.append(el('div', {}, el('dt', { text: label }), el('dd', {}, n, unit ? el('small', { text: unit }) : '')));
+    return [n, value];
+  });
+  body.append(grid);
+  body.append(el('p', { class: d.anecdote === ANECDOTE_SLOT ? 'todo' : 'lede quote', text: d.anecdote }));
+  body.append(el('p', { class: 'sources', text: `Sources : ${d.sources}` }));
+  requestAnimationFrame(() => {
+    const L = path.getTotalLength();
+    if (P.view === 'side') for (let i = 1; i < 40; i++) {
+      const p = path.getPointAtLength(L * i / 40);
+      if (p.y < P.ground - 6) mk(supports, 'path', { d: `M${R(p.x)} ${R(p.y + 3)} V${P.ground + 2}`, 'vector-effect': 'non-scaling-stroke' });
+    }
+    nums.forEach(([n, v]) => countUp(n, v));
+    let flyAt = 2;
+    if (withPoulpo) {
+      for (let i = 1; i <= 200; i++) if (path.getPointAtLength(L * i / 200).x < 72) { flyAt = i / 200; break; }
+      poulpoFlewNow = true;
+      if (reduced()) { headPoulpo.remove(); headPoulpo = null; launchPoulpo(s, 90, 40, caption); }
+    }
+    const ride = t0 => {
+      const step = t => {
+        const p = Math.max(0, Math.min(1, (t - t0) / 5200));
+        const e = p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+        const at = path.getPointAtLength(L * e), ah = path.getPointAtLength(Math.min(L, L * e + k));
+        const ang = Math.atan2(ah.y - at.y, ah.x - at.x) * 180 / Math.PI;
+        const flip = P.view === 'side' && Math.abs(ang) > 90 ? ' scale(1 -1)' : '';
+        cart.setAttribute('transform', `translate(${R(at.x)} ${R(at.y)}) rotate(${R(ang)})${flip}`);
+        if (headPoulpo && e >= flyAt) { headPoulpo.remove(); headPoulpo = null; launchPoulpo(s, at.x, at.y - 18, caption); }
+        rideAnim = requestAnimationFrame(p < 1 ? step : () => { rideAnim = requestAnimationFrame(tt => ride(tt + 700)); });
+      };
+      rideAnim = requestAnimationFrame(step);
+    };
+    if (reduced()) { const p = path.getPointAtLength(0); cart.setAttribute('transform', `translate(${R(p.x)} ${R(p.y)})`); }
+    else ride(performance.now());
+  });
+};
+/* Poulpo s'envole au premier looping, tentacules en panique */
+function launchPoulpo(svg, x, y, caption) {
+  const g = mk(svg, 'g', { class: 'fly-poulpo', transform: `translate(${R(x)} ${R(y)})` });
+  const spin = mk(g, 'g', { class: 'fly-spin' });
+  [['M-6 2 q-5 6 -2 12', 0], ['M-2 3 q-3 7 0 12', 1], ['M2 3 q3 7 0 12', 2], ['M6 2 q5 6 2 12', 3]].forEach(([d, i]) => {
+    const t = mk(spin, 'g', { class: `tent t${i}` });
+    mk(t, 'path', { d, fill: 'none', stroke: '#1d1512', 'stroke-width': 5, 'stroke-linecap': 'round' });
+    mk(t, 'path', { d, fill: 'none', stroke: '#f39a2b', 'stroke-width': 3, 'stroke-linecap': 'round' });
+  });
+  mk(spin, 'ellipse', { cx: 0, cy: -5, rx: 9, ry: 10, fill: '#f39a2b', stroke: '#1d1512', 'stroke-width': 1.6 });
+  mk(spin, 'circle', { cx: -3.6, cy: -6, r: 3, fill: '#fff', stroke: '#1d1512', 'stroke-width': 1 });
+  mk(spin, 'circle', { cx: 3.6, cy: -6, r: 3, fill: '#fff', stroke: '#1d1512', 'stroke-width': 1 });
+  mk(spin, 'circle', { cx: -3.6, cy: -6, r: 1.1, fill: '#1d1512' });
+  mk(spin, 'circle', { cx: 3.6, cy: -6, r: 1.1, fill: '#1d1512' });
+  mk(spin, 'ellipse', { cx: 0, cy: 0.5, rx: 2, ry: 2.8, fill: '#6b1e1e' });
+  const bubble = mk(g, 'g', { class: 'fly-bubble', transform: 'translate(12 -30)' });
+  mk(bubble, 'path', { d: 'M0 -12 H62 Q68 -12 68 -6 V4 Q68 10 62 10 H12 L2 18 L5 10 H0 Q-6 10 -6 4 V-6 Q-6 -12 0 -12 Z', fill: '#fff', stroke: '#1d1512', 'stroke-width': 1.6 });
+  mk(bubble, 'text', { x: 31, y: 3, class: 'fly-text' }).textContent = 'AAAAAH !';
+  const done = () => {
+    caption.textContent = 'Poulpo s’est envolé au premier looping…';
+    caption.classList.add('poulpo-gone');
+  };
+  if (reduced()) { done(); return; }
+  const t0 = performance.now();
+  const step = t => {
+    const p = Math.min(1, (t - t0) / 3200);
+    const nx = x + 150 * p + Math.sin(p * 9) * 6, ny = y - (y + 26) * (1 - (1 - p) ** 2);
+    g.setAttribute('transform', `translate(${R(nx)} ${R(ny)})`);
+    spin.setAttribute('transform', `rotate(${R(p * 540)})`);
+    g.setAttribute('opacity', R(p < .8 ? 1 : 1 - (p - .8) / .2));
+    if (p < 1) requestAnimationFrame(step); else { g.remove(); done(); }
+  };
+  requestAnimationFrame(step);
+}
+function openSecret(sec) {
+  $('#sheet-kind').textContent = 'Objet secret trouvé !';
+  $('#sheet-title').textContent = sec.title;
+  $('#sheet-sub').textContent = sec.sub;
+  const art = $('#sheet-art');
+  art.replaceChildren(avatar('item-card', 'big'));
+  art.hidden = false;
+  const body = $('#sheet-body');
+  const big = document.createElementNS(NS, 'svg');
+  big.setAttribute('viewBox', '-44 -30 88 60');
+  big.setAttribute('class', 'secret-big');
+  big.setAttribute('aria-hidden', 'true');
+  mk(big, 'circle', { r: 40, fill: 'url(#g-glow)' });
+  mk(big, 'use', { href: '#item-card', x: -40, y: -26, width: 80, height: 52 });
+  body.replaceChildren(
+    el('div', { class: 'record-banner legend' }, el('span', { class: 'record-kicker', text: 'Objet légendaire' }), el('strong', { text: 'Fait disparaître les files d’attente' }), el('span', { text: 'Trouvée cachée dans le sable. Chut.' })),
+    big,
+    el('dl', { class: 'item-stats' },
+      el('dt', { text: 'Effet' }), el('dd', { text: 'Coupe-file instantané' }),
+      el('dt', { text: 'Temps gagné' }), el('dd', { text: 'Incalculable' }),
+      el('dt', { text: 'Rareté' }), el('dd', { class: 'stars', text: '★★★★★' }),
+      el('dt', { text: 'Conseil' }), el('dd', { text: 'Utiliser avec sagesse… et sur un maximum de manèges.' })
+    )
+  );
+  sheet.showModal();
+  sheet.scrollTop = 0;
+}
+function countUp(node, to, ms = 1100) {
+  const dec = Number.isInteger(to) ? 0 : 1;
+  const fmt = v => v.toLocaleString('fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  if (reduced()) { node.textContent = fmt(to); return; }
+  const t0 = performance.now();
+  const step = t => {
+    const p = Math.min(1, (t - t0) / ms);
+    node.textContent = fmt(to * (1 - (1 - p) ** 3));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 function el(tag, props = {}, ...kids) {
   const n = document.createElement(tag);
   for (const [k, v] of Object.entries(props)) {
@@ -1492,11 +2459,18 @@ function el(tag, props = {}, ...kids) {
   n.append(...kids);
   return n;
 }
+function avatar(artId, cls = '') {
+  const s = document.createElementNS(NS, 'svg');
+  s.setAttribute('class', 'avatar ' + cls);
+  s.setAttribute('aria-hidden', 'true');
+  mk(s, 'use', { href: '#' + artId, width: '100%', height: '100%' });
+  return s;
+}
 function openSheet(day) {
   const d = DAYS[day];
-  $('#sheet-kind').textContent = `${frDay(day)} · Juke-box`;
+  $('#sheet-kind').textContent = `${frDay(day)} · ${ISLANDS[islandOfDay(day)].label}`;
   $('#sheet-title').textContent = d.title;
-  $('#sheet-sub').textContent = d.artist || '';
+  $('#sheet-sub').textContent = d.artist || d.sub || '';
   const art = $('#sheet-art');
   art.replaceChildren();
   const body = $('#sheet-body');
@@ -1506,6 +2480,14 @@ function openSheet(day) {
   sheet.showModal();
   sheet.scrollTop = 0;
 }
+sheet.addEventListener('close', () => {
+  cancelAnimationFrame(rideAnim);
+  if (poulpoFlewNow) {
+    poulpoFlewNow = false;
+    updatePoulpo();
+    islHint.textContent = 'Poulpo s’est envolé au premier looping de Silver Star. Quelqu’un l’a vu atterrir ?';
+  }
+});
 sheet.addEventListener('close', () => { if (lastSpot && !islandScene.hidden) lastSpot.focus({ preventScroll: true }); });
 sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
 
@@ -1518,6 +2500,7 @@ function renderPreview() {
 function setPreviewDay(n) {
   opened = Math.max(0, Math.min(25, n));
   renderPreview();
+  updatePoulpo();
   if (!islandScene.hidden && currentIsland >= 0) {
     if (opened < ISLANDS[currentIsland].first) { $('#back').click(); return; }
     buildSpots(ISLANDS[currentIsland]);
@@ -1538,6 +2521,7 @@ if (PREVIEW) {
    Démarrage : l'accueil de l'équipage
    ========================================================= */
 drawSea(0);
+updatePoulpo();
 
 </script>
 </body>
