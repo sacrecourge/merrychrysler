@@ -555,6 +555,37 @@
   .meter span { display: block; height: 100%; width: 0; background: var(--red); transition: width 1s var(--ease-out) .2s; }
   .why { margin: .45rem 0 0; font-size: .9rem; color: var(--wood-sh); }
 
+  /* ---------- Île des Anniversaires ---------- */
+  .fig .far { filter: brightness(.8); }
+  .bd-scene { display: block; width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 6px; background: var(--paper); overflow: hidden; }
+  .bd-pop { transform-box: fill-box; transform-origin: center; }
+  .bd-timer { font-family: var(--font-gothic); font-size: 17px; fill: #ff5a4a; letter-spacing: 1px; }
+  .bd-label text, .bd-label { font-family: var(--font-ui); font-weight: 800; font-size: 10px; fill: var(--ink); stroke: var(--paper); stroke-width: 3.4px; paint-order: stroke; stroke-linejoin: round; }
+  .bd-foil { font-family: var(--font-gothic); font-size: 44px; fill: var(--gold); stroke: var(--ink); stroke-width: 3px; paint-order: stroke; stroke-linejoin: round; }
+  .bd-sign { font-family: var(--font-gothic); font-size: 19px; fill: var(--paper); letter-spacing: 1px; }
+  .bd-sign-sm { font-family: var(--font-ui); font-weight: 900; font-size: 10.5px; letter-spacing: .2em; fill: var(--ink); }
+  .bd-candle { font-family: var(--font-gothic); font-size: 22px; fill: #f6b3c8; stroke: var(--ink); stroke-width: 2.6px; paint-order: stroke; stroke-linejoin: round; }
+  .bd-bubble-text { font-family: var(--font-ui); font-weight: 800; fill: var(--ink); }
+  .bd-poster { font-family: var(--font-gothic); font-size: 26px; fill: var(--red); letter-spacing: 1px; stroke: none; }
+  .bd-poster-sm { font-family: var(--font-ui); font-weight: 900; font-size: 10px; letter-spacing: .18em; fill: var(--ink); stroke: none; }
+  .bd-stamp { font-family: var(--font-gothic); font-size: 17px; fill: #d7263d; letter-spacing: .5px; }
+  .bd-bill { font-family: var(--font-ui); font-weight: 800; font-size: 5.4px; fill: var(--ink); }
+  .bd-bill-big { font-family: var(--font-gothic); font-size: 8px; fill: var(--red); }
+  .gift-age { font-family: var(--font-gothic); font-size: 26px; fill: var(--gold); stroke: var(--ink); stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; text-anchor: middle; }
+  .spot.today .gift { animation: hop 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+  .spot.locked .gift { opacity: .75; }
+  .bd-sway { animation: bd-sway 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+  .bd-sway.b2 { animation-duration: 3.8s; animation-delay: -1s; }
+  .bd-sway.b3 { animation-duration: 2.9s; animation-delay: -2s; }
+  @keyframes bd-sway { 50% { transform: rotate(6deg) translateY(-3px); } }
+  .bd-flame { animation: bd-flame .5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+  @keyframes bd-flame { to { transform: scale(.85, 1.15) rotate(4deg); } }
+  .polaroid { margin: 0; padding: .55rem .55rem 0; background: #fff; border: 2px solid var(--ink); border-radius: 4px; transform: rotate(-1.5deg); box-shadow: 4px 4px 0 var(--ink); }
+  .polaroid img { display: block; width: 100%; height: auto; border: 1px solid var(--cream-sh); }
+  .polaroid figcaption { padding: .5rem 0 .6rem; text-align: center; font-family: var(--font-mincho); font-weight: 800; font-size: .95rem; }
+  @media (prefers-reduced-motion: reduce) {
+    .bd-sway, .bd-flame, .spot.today .gift { animation: none; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .note-float { display: none; }
   }
@@ -1314,6 +1345,105 @@
   <use href="#dd-royals" x="108" y="328" width="184" height="192" class="royals"/>
 </g></svg></template>
 
+<template id="tpl-anniversaires"><svg><g>
+  <g class="inked" aria-hidden="true">
+    <path class="k-wood" d="M31 360 h6 v150 h-6 z"/>
+    <path class="ln th" d="M34 362 Q23.0 341.0 20 334"/>
+    <g transform="translate(20 320)"><g class="bd-sway"><ellipse rx="12" ry="13.7" fill="#e2432f"/><ellipse class="ns" cx="-4.6" cy="-5.4" rx="2.6" ry="4.1" fill="#fff" opacity=".7"/><path d="M-2.4 16.4 L0 13.2 L2.4 16.4 Z" fill="#e2432f" stroke-width="1.2"/></g></g>
+    <path class="ln th" d="M34 362 Q35.0 335.0 44 322"/>
+    <g transform="translate(44 308)"><g class="bd-sway b2"><ellipse rx="12" ry="13.7" fill="#f2c14e"/><ellipse class="ns" cx="-4.6" cy="-5.4" rx="2.6" ry="4.1" fill="#fff" opacity=".7"/><path d="M-2.4 16.4 L0 13.2 L2.4 16.4 Z" fill="#f2c14e" stroke-width="1.2"/></g></g>
+    <path class="ln th" d="M34 362 Q29.0 326.0 32 304"/>
+    <g transform="translate(32 290)"><g class="bd-sway b3"><ellipse rx="12" ry="13.7" fill="#2c9fb0"/><ellipse class="ns" cx="-4.6" cy="-5.4" rx="2.6" ry="4.1" fill="#fff" opacity=".7"/><path d="M-2.4 16.4 L0 13.2 L2.4 16.4 Z" fill="#2c9fb0" stroke-width="1.2"/></g></g>
+    <path class="k-wood" d="M363 360 h6 v150 h-6 z"/>
+    <path class="ln th" d="M366 362 Q363.0 341.0 352 334"/>
+    <g transform="translate(352 320)"><g class="bd-sway"><ellipse rx="12" ry="13.7" fill="#f08fb0"/><ellipse class="ns" cx="-4.6" cy="-5.4" rx="2.6" ry="4.1" fill="#fff" opacity=".7"/><path d="M-2.4 16.4 L0 13.2 L2.4 16.4 Z" fill="#f08fb0" stroke-width="1.2"/></g></g>
+    <path class="ln th" d="M366 362 Q375.0 335.0 376 322"/>
+    <g transform="translate(376 308)"><g class="bd-sway b2"><ellipse rx="12" ry="13.7" fill="#3fa34d"/><ellipse class="ns" cx="-4.6" cy="-5.4" rx="2.6" ry="4.1" fill="#fff" opacity=".7"/><path d="M-2.4 16.4 L0 13.2 L2.4 16.4 Z" fill="#3fa34d" stroke-width="1.2"/></g></g>
+    <path class="ln th" d="M366 362 Q369.0 326.0 364 304"/>
+    <g transform="translate(364 290)"><g class="bd-sway b3"><ellipse rx="12" ry="13.7" fill="#f2c14e"/><ellipse class="ns" cx="-4.6" cy="-5.4" rx="2.6" ry="4.1" fill="#fff" opacity=".7"/><path d="M-2.4 16.4 L0 13.2 L2.4 16.4 Z" fill="#f2c14e" stroke-width="1.2"/></g></g>
+    <path class="ln th" d="M34 368 Q200 440 366 368"/>
+    <path d="M50.7 377.6 L64.7 377.6 L57.7 390.6 Z" style="fill:var(--gold)" stroke-width="1.4"/>
+    <path d="M74.4 385.6 L88.4 385.6 L81.4 398.6 Z" style="fill:var(--sea1)" stroke-width="1.4"/>
+    <path d="M98.1 392.2 L112.1 392.2 L105.1 405.2 Z" style="fill:var(--frog)" stroke-width="1.4"/>
+    <path d="M121.9 397.4 L135.9 397.4 L128.9 410.4 Z" style="fill:#f08fb0" stroke-width="1.4"/>
+    <path d="M145.6 401.1 L159.6 401.1 L152.6 414.1 Z" style="fill:var(--red)" stroke-width="1.4"/>
+    <path d="M169.3 403.3 L183.3 403.3 L176.3 416.3 Z" style="fill:var(--gold)" stroke-width="1.4"/>
+    <path d="M193.0 404.0 L207.0 404.0 L200.0 417.0 Z" style="fill:var(--sea1)" stroke-width="1.4"/>
+    <path d="M216.7 403.3 L230.7 403.3 L223.7 416.3 Z" style="fill:var(--frog)" stroke-width="1.4"/>
+    <path d="M240.4 401.1 L254.4 401.1 L247.4 414.1 Z" style="fill:#f08fb0" stroke-width="1.4"/>
+    <path d="M264.1 397.4 L278.1 397.4 L271.1 410.4 Z" style="fill:var(--red)" stroke-width="1.4"/>
+    <path d="M287.9 392.2 L301.9 392.2 L294.9 405.2 Z" style="fill:var(--gold)" stroke-width="1.4"/>
+    <path d="M311.6 385.6 L325.6 385.6 L318.6 398.6 Z" style="fill:var(--sea1)" stroke-width="1.4"/>
+    <path d="M335.3 377.6 L349.3 377.6 L342.3 390.6 Z" style="fill:var(--frog)" stroke-width="1.4"/>
+    <path class="k-isl-sand" d="M-30 486 C40 420 360 420 430 486 V820 H-30 Z"/>
+    <path class="k-isl" d="M18 474 C70 404 330 404 384 474 Q200 498 18 474 Z"/>
+    <path class="k-skin-sh ns" d="M-30 486 C40 420 360 420 430 486 L430 500 C360 448 40 448 -30 500 Z" opacity=".35"/>
+    <rect class="ns" x="133" y="530" width="6" height="3" rx="1" fill="#e2432f" transform="rotate(117 133 530)"/>
+    <rect class="ns" x="322" y="519" width="6" height="3" rx="1" fill="#f08fb0" transform="rotate(105 322 519)"/>
+    <rect class="ns" x="92" y="517" width="6" height="3" rx="1" fill="#f2c14e" transform="rotate(75 92 517)"/>
+    <rect class="ns" x="44" y="585" width="6" height="3" rx="1" fill="#e2432f" transform="rotate(149 44 585)"/>
+    <rect class="ns" x="370" y="626" width="6" height="3" rx="1" fill="#e2432f" transform="rotate(105 370 626)"/>
+    <rect class="ns" x="229" y="579" width="6" height="3" rx="1" fill="#e2432f" transform="rotate(176 229 579)"/>
+    <rect class="ns" x="222" y="527" width="6" height="3" rx="1" fill="#f08fb0" transform="rotate(75 222 527)"/>
+    <rect class="ns" x="55" y="562" width="6" height="3" rx="1" fill="#f2c14e" transform="rotate(147 55 562)"/>
+    <rect class="ns" x="49" y="614" width="6" height="3" rx="1" fill="#e2432f" transform="rotate(34 49 614)"/>
+    <rect class="ns" x="218" y="513" width="6" height="3" rx="1" fill="#f2c14e" transform="rotate(11 218 513)"/>
+    <rect class="ns" x="199" y="606" width="6" height="3" rx="1" fill="#3fa34d" transform="rotate(140 199 606)"/>
+    <rect class="ns" x="233" y="591" width="6" height="3" rx="1" fill="#f2c14e" transform="rotate(54 233 591)"/>
+    <rect class="ns" x="276" y="549" width="6" height="3" rx="1" fill="#f08fb0" transform="rotate(103 276 549)"/>
+    <rect class="ns" x="198" y="569" width="6" height="3" rx="1" fill="#f08fb0" transform="rotate(81 198 569)"/>
+    <rect class="ns" x="382" y="524" width="6" height="3" rx="1" fill="#2c9fb0" transform="rotate(75 382 524)"/>
+    <rect class="ns" x="68" y="598" width="6" height="3" rx="1" fill="#fff6e3" transform="rotate(7 68 598)"/>
+    <rect class="ns" x="39" y="612" width="6" height="3" rx="1" fill="#2c9fb0" transform="rotate(142 39 612)"/>
+    <rect class="ns" x="139" y="570" width="6" height="3" rx="1" fill="#3fa34d" transform="rotate(89 139 570)"/>
+    <rect class="ns" x="36" y="519" width="6" height="3" rx="1" fill="#fff6e3" transform="rotate(49 36 519)"/>
+    <rect class="ns" x="262" y="512" width="6" height="3" rx="1" fill="#fff6e3" transform="rotate(126 262 512)"/>
+    <rect class="ns" x="230" y="636" width="6" height="3" rx="1" fill="#fff6e3" transform="rotate(80 230 636)"/>
+    <rect class="ns" x="157" y="634" width="6" height="3" rx="1" fill="#3fa34d" transform="rotate(4 157 634)"/>
+    <rect class="ns" x="145" y="622" width="6" height="3" rx="1" fill="#f2c14e" transform="rotate(89 145 622)"/>
+    <rect class="ns" x="302" y="526" width="6" height="3" rx="1" fill="#3fa34d" transform="rotate(45 302 526)"/>
+    <rect class="ns" x="358" y="599" width="6" height="3" rx="1" fill="#3fa34d" transform="rotate(30 358 599)"/>
+    <rect class="ns" x="219" y="677" width="6" height="3" rx="1" fill="#f08fb0" transform="rotate(147 219 677)"/>
+    <g transform="translate(200 470)">
+      <ellipse cx="0" cy="2" rx="96" ry="12" class="k-paper"/>
+      <rect x="-82" y="-44" width="164" height="44" rx="6" fill="#f6b3c8"/>
+      <path class="k-red" d="M-82 -40 Q-82 -44 -78 -44 H78 Q82 -44 82 -40 V-36 Q77.4 -24 72.9 -36 Q68.3 -28 63.8 -36 Q59.2 -24 54.7 -36 Q50.1 -28 45.6 -36 Q41.0 -24 36.4 -36 Q31.9 -28 27.3 -36 Q22.8 -24 18.2 -36 Q13.7 -28 9.1 -36 Q4.6 -24 0.0 -36 Q-4.6 -28 -9.1 -36 Q-13.7 -24 -18.2 -36 Q-22.8 -28 -27.3 -36 Q-31.9 -24 -36.4 -36 Q-41.0 -28 -45.6 -36 Q-50.1 -24 -54.7 -36 Q-59.2 -28 -63.8 -36 Q-68.3 -24 -72.9 -36 Q-77.4 -28 -82.0 -36 Z"/>
+      <circle class="ns" cx="-72.9" cy="-17.0" r="2.2" fill="var(--gold)"/>
+      <circle class="ns" cx="-54.7" cy="-17.0" r="2.2" fill="var(--gold)"/>
+      <circle class="ns" cx="-36.4" cy="-17.0" r="2.2" fill="var(--gold)"/>
+      <circle class="ns" cx="-18.2" cy="-17.0" r="2.2" fill="var(--gold)"/>
+      <circle class="ns" cx="0.0" cy="-17.0" r="2.2" fill="var(--gold)"/>
+      <circle class="ns" cx="18.2" cy="-17.0" r="2.2" fill="var(--gold)"/>
+      <circle class="ns" cx="36.4" cy="-17.0" r="2.2" fill="var(--gold)"/>
+      <circle class="ns" cx="54.7" cy="-17.0" r="2.2" fill="var(--gold)"/>
+      <circle class="ns" cx="72.9" cy="-17.0" r="2.2" fill="var(--gold)"/>
+      <rect x="-62" y="-80" width="124" height="36" rx="6" fill="#fff6e3"/>
+      <path class="k-red" d="M-62 -76 Q-62 -80 -58 -80 H58 Q62 -80 62 -76 V-72 Q56.8 -60 51.7 -72 Q46.5 -64 41.3 -72 Q36.2 -60 31.0 -72 Q25.8 -64 20.7 -72 Q15.5 -60 10.3 -72 Q5.2 -64 0.0 -72 Q-5.2 -60 -10.3 -72 Q-15.5 -64 -20.7 -72 Q-25.8 -60 -31.0 -72 Q-36.2 -64 -41.3 -72 Q-46.5 -60 -51.7 -72 Q-56.8 -64 -62.0 -72 Z"/>
+      <circle class="ns" cx="-51.7" cy="-57.0" r="2.2" fill="var(--gold)"/>
+      <circle class="ns" cx="-31.0" cy="-57.0" r="2.2" fill="var(--gold)"/>
+      <circle class="ns" cx="-10.3" cy="-57.0" r="2.2" fill="var(--gold)"/>
+      <circle class="ns" cx="10.3" cy="-57.0" r="2.2" fill="var(--gold)"/>
+      <circle class="ns" cx="31.0" cy="-57.0" r="2.2" fill="var(--gold)"/>
+      <circle class="ns" cx="51.7" cy="-57.0" r="2.2" fill="var(--gold)"/>
+      <rect x="-42" y="-110" width="84" height="30" rx="6" fill="#f6b3c8"/>
+      <path class="k-red" d="M-42 -106 Q-42 -110 -38 -110 H38 Q42 -110 42 -106 V-102 Q36.8 -90 31.5 -102 Q26.2 -94 21.0 -102 Q15.8 -90 10.5 -102 Q5.2 -94 0.0 -102 Q-5.2 -90 -10.5 -102 Q-15.8 -94 -21.0 -102 Q-26.2 -90 -31.5 -102 Q-36.8 -94 -42.0 -102 Z"/>
+      <circle class="ns" cx="-31.5" cy="-90.0" r="2.2" fill="var(--gold)"/>
+      <circle class="ns" cx="-10.5" cy="-90.0" r="2.2" fill="var(--gold)"/>
+      <circle class="ns" cx="10.5" cy="-90.0" r="2.2" fill="var(--gold)"/>
+      <circle class="ns" cx="31.5" cy="-90.0" r="2.2" fill="var(--gold)"/>
+      <rect x="-25" y="-132" width="6" height="22" rx="2" fill="#fff6e3"/>
+      <path class="ns" d="M-25 -126 l6 -3 M-25 -118 l6 -3" stroke="var(--red)" stroke-width="2"/>
+      <g transform="translate(-22 -134)"><path class="bd-flame" d="M0 0 C-5 -4 -3 -11 0 -16 C3 -11 5 -4 0 0 Z" fill="#ffb43a" stroke-width="1.4"/></g>
+      <rect x="-3" y="-132" width="6" height="22" rx="2" fill="#fff6e3"/>
+      <path class="ns" d="M-3 -126 l6 -3 M-3 -118 l6 -3" stroke="var(--red)" stroke-width="2"/>
+      <g transform="translate(0 -134)"><path class="bd-flame" d="M0 0 C-5 -4 -3 -11 0 -16 C3 -11 5 -4 0 0 Z" fill="#ffb43a" stroke-width="1.4"/></g>
+      <rect x="19" y="-132" width="6" height="22" rx="2" fill="#fff6e3"/>
+      <path class="ns" d="M19 -126 l6 -3 M19 -118 l6 -3" stroke="var(--red)" stroke-width="2"/>
+      <g transform="translate(22 -134)"><path class="bd-flame" d="M0 0 C-5 -4 -3 -11 0 -16 C3 -11 5 -4 0 0 Z" fill="#ffb43a" stroke-width="1.4"/></g>
+    </g>
+  </g>
+</g></svg></template>
+
 <template id="tpl-maneges"><svg><g>
   <g class="inked" aria-hidden="true">
     <!-- Grand huit au loin, avec looping -->
@@ -1561,7 +1691,13 @@ const ISLANDS = [
     spot: 'wagon', label: 'Fiche technique', noun: 'Ce wagon arrive en gare',
     gate: { day: 11, item: 'carte' }
   },
-  { id: 'voyages', name: 'Île des Souvenirs de voyage', first: 16, last: 20, ready: false, teaser: 'Une île qui sent la valise et le sable chaud.' },
+  {
+    id: 'anniversaires', name: 'Île des Anniversaires', first: 16, last: 20, ready: true,
+    teaser: 'Des ballons flottent au-dessus de l’eau. Ça sent le gâteau et la bougie soufflée.',
+    arrive: 'L’Île des Anniversaires. Ici, chaque jour, quelqu’un prend un an.',
+    hint: 'Chaque jour, un cadeau s’ouvre sur un anniversaire.',
+    spot: 'gift', label: 'Joyeux anniversaire', noun: 'Ce cadeau s’ouvre'
+  },
   { id: 'gourmandise', name: 'Île de la Gourmandise', first: 21, last: 25, ready: false, teaser: 'Ça sent bon jusqu’ici. Le cuistot a faim.' }
 ];
 
@@ -2073,6 +2209,7 @@ function buildSpots(isl) {
   for (let day = isl.first; day <= isl.last; day++) {
     if (isl.spot === 'wagon') buildWagonSpot(day, day - isl.first);
     else if (isl.spot === 'doudou') buildDoudouSpot(day, day - isl.first);
+    else if (isl.spot === 'gift') buildGiftSpot(day, day - isl.first);
     else buildVinylSpot(day, day - isl.first);
   }
 }
@@ -2198,6 +2335,11 @@ function onSpot(day, g) {
   }
   g.classList.remove('today');
   g.classList.add('seen');
+  if (ISLANDS[islandOfDay(day)].spot === 'gift') sheet.addEventListener('close', () => {
+    buildSpots(ISLANDS[currentIsland]);
+    lastSpot = spotsG.querySelector(`.spot[aria-label*="${frDay(day)}"]`);
+    if (lastSpot) lastSpot.focus({ preventScroll: true });
+  }, { once: true });
   if (day === 10) sheet.addEventListener('close', () => { updatePoulpo(); islHint.textContent = 'Poulpo s’est collé sur le visage du capitaine. Il ne compte pas en descendre.'; }, { once: true });
 }
 
@@ -2377,6 +2519,1136 @@ RENDER.ride = (body, d, day, art) => {
     if (reduced()) { const p = path.getPointAtLength(0); cart.setAttribute('transform', `translate(${R(p.x)} ${R(p.y)})`); }
     else ride(performance.now());
   });
+};
+/* =========================================================
+   Île des Anniversaires : personnages animables
+   Repère local : pieds en (0,0), personnage tourné vers la droite.
+   ========================================================= */
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const easeIO = p => p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+/* Interpolation par clés : [[t, v], …] (v nombre) */
+function keys(t, ks, ease = easeIO) {
+  if (t <= ks[0][0]) return ks[0][1];
+  for (let i = 1; i < ks.length; i++) {
+    const [t1, v1] = ks[i];
+    if (t <= t1) {
+      const [t0, v0] = ks[i - 1];
+      return v0 + (v1 - v0) * ease((t - t0) / (t1 - t0 || 1));
+    }
+  }
+  return ks[ks.length - 1][1];
+}
+const paint = v => !v ? {} : v.startsWith('k-') ? { class: v } : { fill: v };
+const tf = (n, s) => n.setAttribute('transform', s);
+const show = (n, on) => { n.style.display = on ? '' : 'none'; };
+
+function bdSeg(p, len, w, fill) {
+  return mk(p, 'rect', { x: -w / 2, y: -w / 2, width: w, height: len + w, rx: w / 2, ...paint(fill) });
+}
+function bdLimb(p, x, y, l1, l2, w1, w2, f1, f2, end) {
+  const root = mk(p, 'g', { transform: `translate(${x} ${y})` });
+  const a = mk(root, 'g');
+  const joint = mk(a, 'g', { transform: `translate(0 ${l1})` });
+  const b = mk(joint, 'g');
+  bdSeg(b, l2, w2, f2);
+  if (end) end(b, l2);
+  bdSeg(a, l1, w1, f1);
+  return {
+    root, a, b,
+    set(r1, r2) { tf(a, `rotate(${R(r1)})`); tf(b, `rotate(${R(r2)})`); }
+  };
+}
+const SHOE = (fill) => (g, l) => mk(g, 'path', { ...paint(fill), d: `M-5 ${l - 3} Q-6.5 ${l + 4.5} 0 ${l + 4.5} H10.5 Q14 ${l + 4.5} 13 ${l + .5} Q10 ${l - 4.5} 2 ${l - 4.5} Z` });
+const HEEL = (fill) => (g, l) => mk(g, 'path', { ...paint(fill), d: `M-4.5 ${l - 2} V${l + 6} H-2 L0 ${l + 2} L10 ${l + 5} Q12.5 ${l + 3} 9 ${l} Q4 ${l - 3.5} -1 ${l - 3.5} Z` });
+const HAND = (g, l) => mk(g, 'circle', { cx: 0, cy: l + 1.5, r: 4.8, class: 'k-skin' });
+
+/* Tenues */
+const OUTFITS = {
+  emmie: { top: 'k-frog', sleeve: 'k-frog', fore: 'k-skin', pants: '#2b4a6b', shin: '#2b4a6b', shoes: SHOE('k-red') },
+  emmieRed: { top: 'k-red', sleeve: 'k-skin', fore: 'k-skin', dress: 'k-red', pants: 'k-skin', shin: 'k-skin', shoes: HEEL('k-ink') },
+  emmieBlack: { top: '#26222a', sleeve: 'k-skin', fore: 'k-skin', dress: '#26222a', fold: 'rgba(255,255,255,.22)', pants: 'k-skin', shin: 'k-skin', shoes: HEEL('k-ink') },
+  waiter: { top: '#1d1512', sleeve: '#ffffff', fore: '#ffffff', pants: '#1d1512', shin: '#1d1512', shoes: SHOE('k-ink'), suit: true },
+  mateRed: { top: '#c8352e', sleeve: '#c8352e', fore: 'k-skin', pants: '#2b4a6b', shin: '#2b4a6b', shoes: SHOE('#fff6e3') },
+  mateTeal: { top: '#2c7f8f', sleeve: '#2c7f8f', fore: '#2c7f8f', pants: '#8a7a5a', shin: '#8a7a5a', shoes: SHOE('k-ink') },
+  emmieEmerald: { top: '#1d7a52', sleeve: 'k-skin', fore: 'k-skin', dress: '#1d7a52', pants: 'k-skin', shin: 'k-skin', shoes: HEEL('k-gold') },
+  axelForge: { top: 'k-cream', sleeve: 'k-skin', fore: 'k-skin', pants: 'k-crow', shin: 'k-crow', shoes: SHOE('k-ink'), apron: true, tank: true },
+  axelSuit: { top: '#2a3150', sleeve: '#2a3150', fore: '#2a3150', pants: '#2a3150', shin: '#2a3150', shoes: SHOE('k-ink'), suit: true },
+  axelTank: { top: 'k-cream', sleeve: 'k-skin', fore: 'k-skin', pants: 'k-crow', shin: 'k-crow', shoes: SHOE('k-ink'), tank: true }
+};
+
+/* Yeux, sourcils et bouches pour une tête 3/4 tournée vers la droite (centre 0,0) */
+function bdEye(p, cx, cy, w, h, iris) {
+  const g = mk(p, 'g');
+  mk(g, 'ellipse', { cx, cy, rx: w, ry: h, class: 'k-white', 'stroke-width': 1.1 });
+  mk(g, 'ellipse', { cx: cx + .8, cy: cy + .6, rx: w * .7, ry: h * .82, fill: iris, stroke: 'none' });
+  mk(g, 'ellipse', { cx: cx + .9, cy: cy + 1, rx: w * .36, ry: h * .42, class: 'k-ink', stroke: 'none' });
+  mk(g, 'circle', { cx: cx - .6, cy: cy - h * .35, r: Math.max(1, w * .26), fill: '#fff', stroke: 'none' });
+  mk(g, 'path', { class: 'ln', d: `M${cx - w - .8} ${cy - h * .25} Q${cx} ${cy - h - 2.2} ${cx + w + 1} ${cy - h * .55}`, 'stroke-width': 2.6 });
+  return g;
+}
+function bdHead(p, who) {
+  const her = who === 'emmie', guest = typeof who === 'object' ? who : null;
+  const iris = her ? 'var(--iris-her)' : guest ? (guest.iris || '#4f6f8f') : 'var(--iris-him)';
+  const H = mk(p, 'g', { class: 'inked' });
+  // visage
+  mk(H, 'path', { class: 'k-skin', d: 'M-16 -2 C-17 -14 -8 -21 2 -21 C12 -21 18.5 -13 18.5 -4 C18.5 3 16.5 8.5 12.5 12.5 C9 15.8 5 17.2 1 16.4 C-6 15 -12 10 -15 4 Z' });
+  if (who === 'axel' || (guest && guest.beard)) {
+    mk(H, 'path', { class: 'k-stubble ns', d: 'M-12 3 C-9 11 -3 17 2 17 C9 17.4 14 12 17.6 4 L15.6 3.2 C12.6 9 9 11.6 4.6 11.8 C0 12 -5 9.6 -10.4 2.6 Z' });
+    mk(H, 'path', { class: 'k-hair ns', d: 'M8 4.6 C10.4 2.6 14.6 2.4 17.8 3.8 C15.6 6.4 11.2 6.6 8 4.6 Z' });
+  }
+  // joues
+  const blush = mk(H, 'g', { class: 'ns', opacity: .55 });
+  mk(blush, 'ellipse', { cx: 1, cy: 6.5, rx: 3.8, ry: 1.9, fill: 'var(--blush)' });
+  mk(blush, 'ellipse', { cx: 14.4, cy: 6.2, rx: 2.6, ry: 1.7, fill: 'var(--blush)' });
+  const fr = mk(H, 'g', { class: 'ns' });
+  if (!guest || guest.freckles) for (const [x, y] of [[-2.4, 4], [0, 3.2], [2.4, 4.2], [-.6, 5.4], [11.8, 3.6], [14, 3], [15.6, 4]]) mk(fr, 'circle', { cx: x, cy: y, r: .62, class: 'k-freckle' });
+  // nez
+  mk(H, 'path', { class: 'ln', d: 'M17.6 -1.5 L19.4 2.6 L17.2 3.2', 'stroke-width': 1.4 });
+  // yeux
+  const eyes = {};
+  eyes.open = mk(H, 'g');
+  bdEye(eyes.open, 1.5, -1.5, 4.6, her ? 5.6 : 5, iris);
+  bdEye(eyes.open, 12.6, -1.6, 3.2, her ? 5.2 : 4.6, iris);
+  if (her) mk(eyes.open, 'path', { class: 'ln', d: 'M-3.6 -4 l-2 -1.6 M-3.4 -2 l-2.4 -.6', 'stroke-width': 1.3 });
+  eyes.sparkle = mk(H, 'g');
+  bdEye(eyes.sparkle, 1.5, -1.5, 4.8, 5.8, iris);
+  bdEye(eyes.sparkle, 12.6, -1.6, 3.4, 5.4, iris);
+  for (const [x, y, s] of [[2.6, -1, 1.9], [13.2, -1.2, 1.4]]) mk(eyes.sparkle, 'path', { fill: '#fff', stroke: 'none', d: `M${x} ${y - s * 1.6} L${x + s * .45} ${y - s * .45} L${x + s * 1.6} ${y} L${x + s * .45} ${y + s * .45} L${x} ${y + s * 1.6} L${x - s * .45} ${y + s * .45} L${x - s * 1.6} ${y} L${x - s * .45} ${y - s * .45} Z` });
+  eyes.happy = mk(H, 'path', { class: 'ln', d: 'M-2.8 0 Q1.5 -5.4 5.8 0 M10 -.2 Q12.6 -4.6 15.2 -.4', 'stroke-width': 2.4 });
+  eyes.shut = mk(H, 'path', { class: 'ln', d: 'M-3 -1 Q1.5 1.4 6 -1 M10 -1 Q12.6 .8 15.2 -1', 'stroke-width': 2.2 });
+  eyes.squeeze = mk(H, 'path', { class: 'ln', d: 'M-3 -4 L4.6 -1.2 L-3 1.6 M15.6 -4 L10.4 -1.2 L15.6 1.6', 'stroke-width': 2.2 });
+  eyes.blank = mk(H, 'g');
+  mk(eyes.blank, 'ellipse', { cx: 1.5, cy: -1.5, rx: 4.4, ry: 5, class: 'k-white', 'stroke-width': 1.4 });
+  mk(eyes.blank, 'ellipse', { cx: 12.6, cy: -1.6, rx: 3, ry: 4.6, class: 'k-white', 'stroke-width': 1.4 });
+  mk(eyes.blank, 'circle', { cx: 1.8, cy: -1.2, r: .9, class: 'k-ink ns' });
+  mk(eyes.blank, 'circle', { cx: 12.8, cy: -1.2, r: .8, class: 'k-ink ns' });
+  // sourcils
+  const bw = her ? 1.8 : 2.6;
+  const brows = {
+    calm: mk(H, 'path', { class: 'ln', d: 'M-3.5 -10.4 Q1.5 -13 6.4 -10.8 M9.6 -10.8 Q12.6 -12.6 16 -10.6', 'stroke-width': bw }),
+    worried: mk(H, 'path', { class: 'ln', d: 'M-3.5 -9.2 Q1 -9.6 6 -12.6 M9.8 -12.6 Q13 -10.6 16 -9.4', 'stroke-width': bw }),
+    focus: mk(H, 'path', { class: 'ln', d: 'M-3.8 -12.4 Q1.5 -11.4 6.4 -8.6 M9.6 -8.6 Q12.8 -10.6 16.2 -11.8', 'stroke-width': bw + .4 })
+  };
+  // bouches
+  const mouths = {
+    smile: mk(H, 'path', { class: 'ln', d: 'M8.2 8.4 Q12 11.6 15.8 7.8', 'stroke-width': 1.8 }),
+    open: mk(H, 'g'),
+    o: mk(H, 'ellipse', { cx: 12, cy: 9.4, rx: 2.4, ry: 3.2, class: 'k-mouth', 'stroke-width': 1.4 }),
+    flat: mk(H, 'path', { class: 'ln', d: 'M9 9.4 H15', 'stroke-width': 1.8 }),
+    chew: mk(H, 'path', { class: 'ln', d: 'M7.8 9 q2 -2 4 0 q2 2 4 0', 'stroke-width': 1.7 }),
+    wide: mk(H, 'g')
+  };
+  mk(mouths.open, 'path', { class: 'k-mouth', d: 'M7.4 6.6 Q12 15.4 17 6.4 Z', 'stroke-width': 1.5 });
+  mk(mouths.open, 'path', { class: 'k-tongue ns', d: 'M9.6 10.4 Q12.4 8.8 14.8 10.2 Q12.2 13.8 9.6 10.4 Z' });
+  mk(mouths.open, 'path', { class: 'k-teeth ns', d: 'M8.2 7.2 L16.4 7 L15.8 8.4 L8.8 8.6 Z' });
+  mk(mouths.wide, 'path', { class: 'k-mouth', d: 'M5.8 5.6 Q12 19 18.4 5 Z', 'stroke-width': 1.6 });
+  mk(mouths.wide, 'path', { class: 'k-tongue ns', d: 'M8.6 11 Q12 8.6 15.6 10.6 Q12 16.4 8.6 11 Z' });
+  mk(mouths.wide, 'path', { class: 'k-teeth ns', d: 'M6.8 6.2 L17.4 5.8 L16.6 7.6 L7.6 7.8 Z' });
+  const sweat = mk(H, 'path', { fill: '#bfe6f2', d: 'M-14 -16 Q-17.6 -10 -14.4 -8.4 Q-11 -9.6 -14 -16 Z', 'stroke-width': 1.3 });
+  const tears = mk(H, 'g');
+  mk(tears, 'path', { fill: '#bfe6f2', d: 'M-4 0 q-4 6 -1 8 q3 -2 1 -8 Z M17 0 q4 6 1 8 q-3 -2 -1 -8 Z', 'stroke-width': 1.2 });
+  return { H, eyes, brows, mouths, blush, sweat, tears };
+}
+
+/* Un personnage complet. who : 'emmie' | 'axel' */
+function figure(parent, who, outfitKey) {
+  const her = who === 'emmie', ax = who === 'axel', guest = typeof who === 'object' ? who : null;
+  const o = OUTFITS[outfitKey];
+  const root = mk(parent, 'g', { class: 'fig' });
+  const body = mk(root, 'g', { class: 'inked' });
+  const legW = [11, 9.6], armW = her ? [7.6, 6.8] : [9, 8];
+  const WING = 'M-1 -113 C-22 -118 -35 -102 -35 -79 C-35 -61 -31 -45 -27 -30 L-23 -40 L-20 -29 L-16 -41 L-12 -32 L-9.5 -48 C-6 -70 -3.6 -94 -1 -113 Z';
+  let wingFar = null;
+  if (ax) { wingFar = mk(body, 'g', { class: 'far' }); mk(wingFar, 'path', { class: 'k-crow', d: WING }); show(wingFar, false); }
+  // bras et jambe du fond
+  const armFar = bdLimb(body, -3, -106, 22, 20, armW[0], armW[1], o.sleeve, o.fore, HAND);
+  armFar.root.classList.add('far');
+  const legFar = bdLimb(body, -3, -62, 30, 28, legW[0], legW[1], o.pants, o.shin, o.shoes);
+  legFar.root.classList.add('far');
+  // ailes / cheveux longs dans le dos
+  let wing = null, backHair = null;
+  if (ax) {
+    wing = mk(body, 'g');
+    mk(wing, 'path', { class: 'k-crow', d: WING });
+    mk(wing, 'path', { class: 'ln th', d: 'M-30 -58 L-13 -63 M-32 -74 L-11 -81 M-30 -91 L-8 -98', style: 'stroke:var(--crow-hl)', 'stroke-width': 1.6 });
+  } else if (her) {
+    backHair = mk(body, 'g');
+    mk(backHair, 'path', { class: 'k-hair', d: 'M6 -158 C-10 -159 -22 -147 -22 -132 C-23 -116 -25 -98 -22 -80 C-19 -73 -11 -73 -8.6 -80 C-6.4 -92 -4 -104 0 -114 Z' });
+    mk(backHair, 'path', { class: 'ln th', d: 'M-17 -128 C-19 -112 -18 -96 -16 -84 M-12 -120 C-13 -106 -12 -94 -12 -86', style: 'stroke:var(--hair-sh)' });
+  }
+  // buste
+  mk(body, 'path', { ...paint(o.top), d: her
+    ? 'M-11.5 -113 C-14 -100 -10.5 -86 -11 -74 C-12 -68 -13 -64 -12.5 -61 L12.5 -61 C13 -64 12 -68 11 -74 C10.5 -86 14 -100 11.5 -113 C4 -117.5 -5 -117.5 -11.5 -113 Z'
+    : 'M-14.5 -112 C-17 -98 -14 -78 -12.5 -61 L12.5 -61 C14 -78 16.5 -98 13.5 -112 C5 -118 -7 -118 -14.5 -112 Z' });
+  if (o.tank) mk(body, 'path', { class: 'k-skin', d: 'M-6 -114.6 Q2.6 -103 9.6 -114.4 Z' });
+  if (o.suit) {
+    mk(body, 'path', { class: 'k-paper', d: 'M-4.6 -115 L3 -94 L9.6 -115 Z' });
+    mk(body, 'path', { class: 'ln th', d: 'M-5 -114 L1 -92 L-1 -72 M10 -114 L5 -92', style: 'stroke:#11152a' });
+    mk(body, 'path', { class: 'k-red', d: 'M-2.6 -114.4 L3 -111 L-2.6 -107.6 Z M8.6 -114.4 L3 -111 L8.6 -107.6 Z', 'stroke-width': 1.4 });
+    mk(body, 'circle', { cx: 2, cy: -80, r: 1.2, class: 'k-gold ns' });
+  }
+  if (her && !o.dress) mk(body, 'path', { class: 'ln th', d: 'M-5 -114.4 Q2 -109 8.6 -114.2', style: 'stroke:var(--frog-sh)', 'stroke-width': 2 });
+  mk(body, 'path', { ...paint(o.dress ? o.dress : o.pants), d: 'M-13.6 -67 L13.6 -67 L14.6 -53 L-14.6 -53 Z' });
+  // jambe de devant
+  const legNear = bdLimb(body, 2.5, -62, 30, 28, legW[0], legW[1], o.pants, o.shin, o.shoes);
+  if (o.dress) {
+    mk(body, 'path', { ...paint(o.dress), d: 'M-14 -68 L14 -68 L23 -29 Q3 -24.5 -21 -29 Z' });
+    mk(body, 'path', { class: 'ln th', d: 'M-4 -64 L-8 -28 M6 -64 L9 -27', style: 'stroke:' + (o.fold || 'rgba(0,0,0,.35)') });
+  }
+  if (o.apron) {
+    mk(body, 'path', { class: 'k-wood', d: 'M-9.5 -106 L11.5 -106 L16 -36 L-13 -36 Z' });
+    mk(body, 'path', { class: 'ln th', d: 'M-9 -106 L-12 -114 M11 -106 L10 -115 M-6 -76 H9', style: 'stroke:var(--wood-sh)', 'stroke-width': 1.8 });
+  }
+  // cou + tête
+  mk(body, 'rect', { x: -2.4, y: -123, width: 9, height: 12, class: 'k-skin' });
+  if (ax) {
+    mk(body, 'path', { class: 'ln', d: 'M-5 -114 Q3 -101 10.4 -112.6', 'stroke-width': 4.4 });
+    mk(body, 'path', { class: 'ln', d: 'M-5 -114 Q3 -101 10.4 -112.6', style: 'stroke:var(--gold)', 'stroke-width': 2.2 });
+  }
+  if (o.dress || o.suit && her) mk(body, 'path', { class: 'ln', d: 'M-4.6 -114 Q2.4 -106 9.4 -113.4', style: 'stroke:var(--gold)', 'stroke-width': 1.6 });
+  const headPivot = mk(body, 'g', { transform: 'translate(3 -137)' });
+  const headTilt = mk(headPivot, 'g');
+  const face = bdHead(headTilt, who);
+  const hair = mk(headTilt, 'g', { class: 'inked' });
+  if (her) {
+    mk(hair, 'path', { class: 'k-hair', d: 'M-18.6 3 C-21.6 -14 -11 -25 4 -25 C15 -25 22 -17 21.6 -6 C19 -8.6 16.4 -10.4 13.4 -10.8 L13 -5.6 C10.6 -8.4 7.6 -10 4.6 -10.4 L3.2 -4.6 C1 -8.6 -2.6 -10.4 -6 -10.6 C-9 -8 -10.6 -4 -11.2 1 C-14 .6 -16.6 1.4 -18.6 3 Z' });
+    mk(hair, 'path', { class: 'ln th', d: 'M-8 -20 Q-2 -23 6 -22 M10 -21 Q15 -19 18 -14', style: 'stroke:var(--hair-hl)', 'stroke-width': 1.6 });
+    for (const d of ['M-2 -22 C-7.6 -13 -8.6 -2 -6.4 14', 'M18.6 -12 C21.4 -5 21 3 18.4 10']) {
+      mk(hair, 'path', { class: 'ln', d, 'stroke-width': 5.6 });
+      mk(hair, 'path', { class: 'ln', d, style: 'stroke:var(--blond)', 'stroke-width': 3.2 });
+    }
+  } else if (guest) {
+    mk(hair, 'path', { fill: guest.hair, d: guest.d || 'M-17.4 4 C-21 -12 -12 -26 3 -26 C15 -26 23 -18 22 -7 C18 -12 12 -14 6 -13.4 C0 -15 -6 -13 -10 -8 C-12 -5 -12.4 -1 -12.6 4 Z' });
+    mk(hair, 'path', { class: 'ln th', d: 'M-10 -20 Q-2 -24 8 -22', style: 'stroke:rgba(255,255,255,.45)', 'stroke-width': 1.6 });
+    if (guest.cap) {
+      mk(hair, 'path', { fill: guest.cap, d: 'M-17 -10 C-18 -24 -8 -29 4 -29 C15 -29 21 -22 21 -12 Z' });
+      mk(hair, 'path', { fill: guest.cap, d: 'M14 -14 Q26 -15 30 -11 Q24 -9 14 -10 Z' });
+    }
+  } else {
+    mk(hair, 'path', { class: 'k-hair', d: 'M-17.6 5 L-19 -8 L-25.6 -12 L-18.6 -16.4 L-24.6 -26.4 L-12.4 -23.4 L-12.6 -34.6 L-3.4 -25.6 L1.6 -36.6 L7 -25.4 L15.4 -32.6 L15.2 -22.4 L23.6 -24.4 L19.6 -15 L22.6 -8.6 C16.6 -14.2 10.4 -15.4 5.4 -12.4 L3.4 -17 L-.6 -11.4 C-5.6 -13.2 -10 -10.2 -12 -4.4 L-12.8 5.2 Z' });
+    mk(hair, 'path', { class: 'ln th', d: 'M-14 -21 L-6 -15 M2 -28 L4 -19 M11 -24 L9 -17', style: 'stroke:var(--hair-hl)', 'stroke-width': 1.6 });
+  }
+  // oreille (+ créole dorée)
+  mk(hair, 'ellipse', { cx: -11.2, cy: 1, rx: 3.6, ry: 5, class: 'k-skin' });
+  mk(hair, 'path', { class: 'ln th', d: 'M-10.4 -1.6 Q-12.6 1 -10.6 3.4' });
+  if (her) {
+    mk(hair, 'circle', { cx: -11.4, cy: 9.4, r: 3.6, fill: 'none', 'stroke-width': 4.2 });
+    mk(hair, 'circle', { cx: -11.4, cy: 9.4, r: 3.6, fill: 'none', style: 'stroke:var(--gold)', 'stroke-width': 2.2 });
+    // lunettes-yeux de grenouille relevées sur la tête
+    const gg = mk(hair, 'g', { transform: 'translate(0 -22)' });
+    mk(gg, 'path', { class: 'ln', d: 'M-18.6 6 Q2 -2 21.4 6', 'stroke-width': 3, style: 'stroke:var(--strap)' });
+    for (const [x, r] of [[-1.8, 6.2], [11.4, 5.2]]) {
+      mk(gg, 'circle', { cx: x, cy: 0, r, class: 'k-frog' });
+      mk(gg, 'circle', { cx: x, cy: 0, r: r - 2.6, fill: 'none', style: 'stroke:var(--gold)', 'stroke-width': 1.1 });
+      mk(gg, 'circle', { cx: x, cy: 0, r: r - 3.2, class: 'k-lens', 'stroke-width': .8 });
+      mk(gg, 'ellipse', { cx: x, cy: .3, rx: 1.1, ry: 2, class: 'k-ink ns' });
+    }
+  }
+  // bras de devant
+  const armNear = bdLimb(body, 2, -106, 22, 20, armW[0], armW[1], o.sleeve, o.fore, HAND);
+
+  const F = {
+    root, body, headPivot, headTilt, face, wing, wingFar, backHair, armNear, armFar, legNear, legFar, x: 0, y: 0, dir: 1,
+    place(x, y, dir = 1, s = 1) { F.x = x; F.y = y; F.dir = dir; tf(root, `translate(${R(x)} ${R(y)}) scale(${R(dir * s)} ${R(s)})`); },
+    lean(deg, bob = 0) { tf(body, `translate(0 ${R(bob)}) rotate(${R(deg)} 0 -62)`); },
+    tilt(deg) { tf(headTilt, `rotate(${R(deg)} 0 14)`); },
+    expr(name) {
+      const E = EXPR[name] || EXPR.smile;
+      for (const [k, n] of Object.entries(face.eyes)) show(n, k === E[0]);
+      for (const [k, n] of Object.entries(face.brows)) show(n, k === E[1]);
+      for (const [k, n] of Object.entries(face.mouths)) show(n, k === E[2]);
+      face.blush.setAttribute('opacity', E[3] ? .9 : .5);
+      show(face.sweat, !!E[4]);
+      show(face.tears, !!E[5]);
+      F.cur = name;
+    },
+    /* clignement : à appeler à chaque image */
+    blinkAt(t) {
+      const E = EXPR[F.cur] || EXPR.smile;
+      if (E[0] !== 'open' && E[0] !== 'sparkle') return;
+      const closed = (t % 3.4) > 3.27;
+      show(face.eyes[E[0]], !closed);
+      show(face.eyes.shut, closed);
+    },
+    stand() { F.legNear.set(-2, 2); F.legFar.set(3, 2); F.armNear.set(6, -8); F.armFar.set(-4, -6); F.lean(0); },
+    /* course : phase en tours de cycle */
+    run(ph, k = 1) {
+      const s = Math.sin(ph * 2 * Math.PI), c = Math.cos(ph * 2 * Math.PI);
+      F.legNear.set(-38 * s * k, (s < 0 ? 70 : 20) * Math.abs(s) * k + 8);
+      F.legFar.set(38 * s * k, (s > 0 ? 70 : 20) * Math.abs(s) * k + 8);
+      F.armNear.set(42 * s * k, -78);
+      F.armFar.set(-42 * s * k, -78);
+      F.lean(9 * k, -Math.abs(c) * 5 * k);
+    },
+    walk(ph, k = 1) {
+      const s = Math.sin(ph * 2 * Math.PI), c = Math.cos(ph * 2 * Math.PI);
+      F.legNear.set(-22 * s * k, (s < 0 ? 24 : 6) * Math.abs(s) + 2);
+      F.legFar.set(22 * s * k, (s > 0 ? 24 : 6) * Math.abs(s) + 2);
+      F.armNear.set(18 * s * k, -14);
+      F.armFar.set(-18 * s * k, -14);
+      F.lean(2, -Math.abs(c) * 2);
+    }
+  };
+  F.expr('smile');
+  F.stand();
+  return F;
+}
+/* [yeux, sourcils, bouche, rougeurs, sueur, larmes] */
+const EXPR = {
+  smile: ['open', 'calm', 'smile'],
+  happy: ['open', 'calm', 'open'],
+  joy: ['happy', 'calm', 'open', true],
+  panic: ['open', 'worried', 'o', false, true],
+  focus: ['open', 'focus', 'flat'],
+  love: ['happy', 'calm', 'smile', true],
+  wow: ['sparkle', 'calm', 'o', true],
+  deadpan: ['blank', 'calm', 'flat', false, true],
+  laugh: ['squeeze', 'calm', 'wide', true, false, true],
+  chew: ['happy', 'calm', 'chew', true],
+  proud: ['shut', 'calm', 'smile', true]
+};
+/* =========================================================
+   Île des Anniversaires : les cases manga animées
+   Chaque scène construit son SVG et renvoie tick(t, dt), t en secondes.
+   ========================================================= */
+function bdSfx(p, text, x, y, size, rot = 0, tr = '') {
+  const g = mk(p, 'g', { transform: `translate(${x} ${y}) rotate(${rot})` });
+  const inner = mk(g, 'g', { class: 'bd-pop' });
+  mk(inner, 'text', { class: 'sfx', 'font-size': size, 'text-anchor': 'middle' }).textContent = text;
+  if (tr) mk(inner, 'text', { class: 'sfx-tr', y: size * .42 + 6, 'text-anchor': 'middle' }).textContent = tr;
+  return { g, inner, set(on, s = 1) { show(g, on); tf(inner, `scale(${R(s)})`); } };
+}
+/* pop : 0 → 1.25 → 1 sur la durée d (s) après t0 */
+const popAt = (t, t0, d = .25) => t < t0 ? 0 : t > t0 + d ? 1 : (p => p < .6 ? 1.25 * p / .6 : 1.25 - .25 * (p - .6) / .4)((t - t0) / d);
+function bdHeart(p, x, y, s, fill = 'var(--red)') {
+  return mk(p, 'path', { transform: `translate(${x} ${y}) scale(${s})`, d: 'M0 4 C-7 -1 -7 -7 -3.4 -7 C-1.6 -7 -.4 -5.8 0 -4.6 C.4 -5.8 1.6 -7 3.4 -7 C7 -7 7 -1 0 4 Z', fill, stroke: 'var(--ink)', 'stroke-width': 1.4 });
+}
+function bdBubble(p, x, y, w, h, text, size = 11, tail = 'left') {
+  const g = mk(p, 'g', { transform: `translate(${x} ${y})` });
+  const tx = typeof tail === 'number' ? tail : tail === 'left' ? 14 : w - 14;
+  mk(g, 'path', { d: `M8 0 H${w - 8} Q${w} 0 ${w} 8 V${h - 8} Q${w} ${h} ${w - 8} ${h} H${tx + 6} L${tx + (tail === 'right' ? 6 : -4)} ${h + 9} L${tx - 2} ${h} H8 Q0 ${h} 0 ${h - 8} V8 Q0 0 8 0 Z`, fill: '#fff', stroke: 'var(--ink)', 'stroke-width': 1.8, 'stroke-linejoin': 'round' });
+  const t = mk(g, 'text', { x: w / 2, y: h / 2 + size * .36, class: 'bd-bubble-text', 'font-size': size, 'text-anchor': 'middle' });
+  t.textContent = text;
+  return g;
+}
+function bdBalloon(p, r, color) {
+  const g = mk(p, 'g', { class: 'inked' });
+  mk(g, 'path', { class: 'ln th', d: `M0 ${r * 1.15 + 3} q4 5 0 9 q-4 4 1 8`, 'stroke-width': 1.1 });
+  mk(g, 'path', { fill: color, d: `M-2.4 ${r * 1.12 + 3.4} L0 ${r * 1.1} L2.4 ${r * 1.12 + 3.4} Z`, 'stroke-width': 1.2 });
+  mk(g, 'ellipse', { rx: r, ry: r * 1.14, fill: color });
+  mk(g, 'ellipse', { cx: -r * .38, cy: -r * .45, rx: r * .22, ry: r * .34, fill: '#fff', class: 'ns', opacity: .75, transform: `rotate(24 ${-r * .38} ${-r * .45})` });
+  return g;
+}
+function bdLockBox(p, w, h, fill) {
+  const g = mk(p, 'g', { class: 'inked' });
+  mk(g, 'rect', { x: -w / 2, y: -h, width: w, height: h, rx: 2, fill });
+  mk(g, 'rect', { x: -w / 2 - 1.5, y: -h - 2, width: w + 3, height: h * .32, rx: 2, fill });
+  mk(g, 'path', { class: 'ln th', d: `M${-w / 2 + 3} ${-h * .4} H${w / 2 - 3} M${-w / 2 + 3} ${-h * .18} H${w / 2 - 3}`, style: 'stroke:rgba(0,0,0,.3)' });
+  mk(g, 'path', { class: 'k-gold th', d: `M${-w / 2 - 1.5} ${-h - 2} h5 v${h * .32} h-5 Z M${w / 2 + 1.5} ${-h - 2} h-5 v${h * .32} h5 Z` });
+  const lock = mk(g, 'g', { transform: `translate(0 ${-h * .62})` });
+  const lk = mk(lock, 'g');
+  mk(lk, 'path', { class: 'ln', d: 'M-3.6 0 V-4 a3.6 3.6 0 0 1 7.2 0 V0', 'stroke-width': 4.2 });
+  mk(lk, 'path', { class: 'ln', d: 'M-3.6 0 V-4 a3.6 3.6 0 0 1 7.2 0 V0', 'stroke-width': 2, style: 'stroke:#c9ced3' });
+  mk(lk, 'rect', { x: -5.6, y: -1, width: 11.2, height: 9, rx: 2, class: 'k-gold', 'stroke-width': 1.4 });
+  mk(lk, 'circle', { cy: 2.6, r: 1.3, class: 'k-ink ns' });
+  return { g, lock: lk };
+}
+function bdBg(s, w, h, fill) {
+  s.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  mk(s, 'rect', { width: w, height: h, fill });
+}
+let bdUid = 0;
+
+/* ---------- 16 : l'escape game maison (25 ans de Silver Moumoulette) ---------- */
+function sceneEscape(s) {
+  const W = 360, H = 330, FLOOR = 304, uid = 'bd' + (++bdUid);
+  bdBg(s, W, H, '#f4e2bf');
+  const deco = mk(s, 'g', { class: 'inked' });
+  // papier peint
+  for (let x = 8; x < W; x += 16) mk(deco, 'path', { class: 'ln ns', d: `M${x} 14 V250`, style: 'stroke:rgba(165,100,58,.16)', 'stroke-width': 5 });
+  mk(deco, 'rect', { x: -4, y: -4, width: W + 8, height: 18, class: 'k-wood' });
+  // sol
+  mk(deco, 'rect', { x: -4, y: 250, width: W + 8, height: 90, class: 'k-wood-hl' });
+  mk(deco, 'path', { class: 'ln th', d: 'M0 268 H360 M0 290 H360 M0 314 H360 M40 250 v18 M120 268 v22 M210 250 v18 M300 268 v22 M80 290 v24 M250 290 v24 M170 314 v20', style: 'stroke:var(--wood)' });
+  mk(deco, 'path', { class: 'ln', d: 'M0 250 H360', 'stroke-width': 2.4 });
+  // fenêtre + rideaux (pièce de gauche)
+  mk(deco, 'rect', { x: 26, y: 46, width: 70, height: 84, fill: '#9fd3df' });
+  mk(deco, 'path', { class: 'ln', d: 'M61 46 V130 M26 88 H96', 'stroke-width': 3, style: 'stroke:var(--paper)' });
+  mk(deco, 'path', { class: 'k-red', d: 'M20 40 H44 Q36 90 42 138 H20 Z M102 40 H78 Q86 90 80 138 H102 Z' });
+  // canapé
+  mk(deco, 'path', { class: 'k-frog-sh', d: 'M6 206 Q6 194 18 194 H112 Q124 194 124 206 V266 H6 Z' });
+  mk(deco, 'path', { class: 'k-frog', d: 'M2 236 Q2 224 14 226 H116 Q128 224 128 236 V270 H2 Z' });
+  mk(deco, 'path', { class: 'ln th', d: 'M65 228 V268', style: 'stroke:var(--frog-sh)' });
+  // compte à rebours de l'escape game
+  mk(deco, 'rect', { x: 108, y: 50, width: 58, height: 26, rx: 3, class: 'k-ink' });
+  const timer = mk(s, 'text', { x: 137, y: 69, class: 'bd-timer', 'text-anchor': 'middle' });
+  // cloison + porte
+  mk(deco, 'path', { class: 'k-cream', d: 'M172 14 H190 V250 H186 V118 H176 V250 H172 Z' });
+  mk(deco, 'path', { class: 'k-wood', d: 'M170 112 H192 V120 H170 Z M170 120 H178 V250 H170 Z M184 120 H192 V250 H184 Z' });
+  // étagère + coffre (pièce de droite)
+  mk(deco, 'rect', { x: 200, y: 122, width: 90, height: 7, class: 'k-wood' });
+  mk(deco, 'path', { class: 'k-wood-sh', d: 'M208 129 l6 12 h4 l-4 -12 Z M282 129 l-6 12 h-4 l4 -12 Z' });
+  bdLockBox(mk(s, 'g', { transform: 'translate(264 122)' }), 26, 20, '#8a5530');
+  mk(deco, 'rect', { x: 212, y: 94, width: 22, height: 28, class: 'k-paper' });
+  mk(deco, 'path', { class: 'k-red ns', d: 'M217 112 l6 -10 l6 10 Z' });
+  // le Game Master à la fenêtre de droite
+  mk(deco, 'rect', { x: 318, y: 40, width: 38, height: 62, fill: '#9fd3df' });
+  const clip = mk(mk(s, 'defs'), 'clipPath', { id: uid + '-win' });
+  mk(clip, 'rect', { x: 318, y: 40, width: 38, height: 62 });
+  const peekG = mk(s, 'g', { 'clip-path': `url(#${uid}-win)` });
+  const gm = figure(peekG, 'axel', 'axelTank');
+  gm.expr('proud');
+  mk(s, 'rect', { x: 318, y: 40, width: 38, height: 62, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2.6 });
+  mk(s, 'path', { d: 'M337 40 V102', stroke: 'var(--paper)', 'stroke-width': 2.4 });
+  const gmLabel = mk(s, 'g', { class: 'bd-label' });
+  mk(gmLabel, 'text', { x: 355, y: 116, 'text-anchor': 'end' }).textContent = 'Game master ↑';
+  // guirlandes de fanions
+  const bunt = mk(s, 'g', { class: 'inked' });
+  const flagCols = ['var(--red)', 'var(--gold)', 'var(--sea1)', 'var(--frog)', '#f08fb0'];
+  for (const [x0, x1] of [[0, 172], [190, 360]]) {
+    mk(bunt, 'path', { class: 'ln th', d: `M${x0} 18 Q${(x0 + x1) / 2} 40 ${x1} 18` });
+    for (let i = 1; i < 8; i++) {
+      const u = i / 8, x = x0 + (x1 - x0) * u, y = 18 + 44 * u * (1 - u);
+      mk(bunt, 'path', { d: `M${R(x - 6)} ${R(y)} L${R(x + 6)} ${R(y)} L${R(x)} ${R(y + 12)} Z`, fill: flagCols[i % 5], 'stroke-width': 1.3 });
+    }
+  }
+  // ballon « 25 »
+  const big = mk(s, 'g', { transform: 'translate(146 112)' });
+  const bigIn = mk(big, 'g');
+  mk(bigIn, 'path', { class: 'ln', d: 'M0 30 q-6 20 2 40 q6 14 -2 30', stroke: 'var(--ink)', 'stroke-width': 1 , fill: 'none'});
+  mk(bigIn, 'text', { class: 'bd-foil', 'text-anchor': 'middle', y: 22 }).textContent = '25';
+  // Myrtille, la grande peluche gorille
+  const myr = mk(s, 'g', { transform: `translate(304 ${FLOOR + 2}) scale(.86)` });
+  const M = bdGorilla(myr);
+  const myrLabel = mk(s, 'g', { class: 'bd-label' });
+  mk(myrLabel, 'text', { x: 300, y: 176, 'text-anchor': 'middle' }).textContent = 'Myrtille';
+  // ballons par terre (devant / derrière Silver) et coffres
+  const rnd = mulberry32(25);
+  const cols = ['#e2432f', '#f2c14e', '#2c9fb0', '#3fa34d', '#f08fb0', '#fff6e3', '#8e6cc9'];
+  const behind = mk(s, 'g');
+  const boxA = bdLockBox(mk(s, 'g', { transform: `translate(146 ${FLOOR})` }), 30, 24, '#a5643a');
+  const boxC = bdLockBox(mk(s, 'g', { transform: `translate(24 ${FLOOR + 4})` }), 26, 20, '#6e8fa3');
+  const runner = mk(s, 'g'), front = mk(s, 'g');
+  const balloons = [];
+  for (let i = 0; i < 21; i++) {
+    const bx = 8 + i * 17 + rnd() * 8, by = FLOOR - 12 + rnd() * 26, r = 8 + rnd() * 3.6;
+    if (Math.abs(bx - 146) < 20 || Math.abs(bx - 24) < 18) continue;
+    const g = bdBalloon(by > FLOOR + 2 ? front : behind, r, cols[i % cols.length]);
+    balloons.push({ g, bx, by: by - r * 1.14 - 2, x: 0, y: 0, vx: 0, vy: 0, rot: rnd() * 40 - 20 });
+  }
+  // Silver Moumoulette
+  const F = figure(runner, 'emmie', 'emmie');
+  const SC = .72;
+  const sfx = bdSfx(s, 'ドタバタ', 70, 172, 26, -8, '(DOTABATA)');
+  const gacha = bdSfx(s, 'ガチャ', 118, 238, 18, 10, '(GACHA)');
+  const huh = bdSfx(s, '?!', 0, 0, 22);
+  // Chorégraphie (boucle de 13,4 s)
+  const PLAN = [
+    [0, 1.4, 'run', 40, 118], [1.4, 2.8, 'lock', 118, 1, boxA], [2.8, 4.6, 'run', 118, 244], [4.6, 6.2, 'look', 244, 1],
+    [6.2, 8.4, 'run', 244, 54], [8.4, 9.6, 'lock', 54, -1, boxC], [9.6, 11.2, 'run', 54, 214], [11.2, 12.2, 'spin', 214],
+    [12.2, 13.4, 'run', 214, 40]
+  ];
+  const LOOP = 13.4;
+  return (t, dt) => {
+    const lt = t % LOOP;
+    const seg = PLAN.find(p => lt >= p[0] && lt < p[1]) || PLAN[0];
+    const [t0, t1, kind] = seg;
+    const u = (lt - t0) / (t1 - t0);
+    let x = seg[3], dir = 1, running = false, y = 0;
+    F.tilt(0);
+    if (kind === 'run') {
+      x = seg[3] + (seg[4] - seg[3]) * u;
+      dir = seg[4] > seg[3] ? 1 : -1;
+      running = true;
+      F.run(lt * 2.7);
+      F.expr(seg[3] === 244 ? 'panic' : 'happy');
+      // saut au-dessus des ballons en passant la porte
+      if (Math.abs(x - 181) < 26) y = -Math.sin((1 - Math.abs(x - 181) / 26) * Math.PI / 2) * 16;
+    } else if (kind === 'lock') {
+      dir = seg[4];
+      F.stand();
+      const sh = Math.sin(lt * 40);
+      F.armNear.set(-62 + sh * 6, -24);
+      F.armFar.set(-50 - sh * 6, -30);
+      F.lean(6 + sh, 0);
+      F.expr('panic');
+      tf(seg[5].lock, `rotate(${R(sh * 14)})`);
+    } else if (kind === 'look') {
+      dir = 1;
+      F.stand();
+      F.armNear.set(-20, -110);
+      F.tilt(-10);
+      F.expr(u < .5 ? 'wow' : 'smile');
+    } else if (kind === 'spin') {
+      dir = Math.floor(u * 6) % 2 ? -1 : 1;
+      F.stand();
+      F.armNear.set(-150, -20);
+      F.armFar.set(150, 20);
+      F.expr('panic');
+    }
+    if (kind !== 'lock') { tf(boxA.lock, ''); tf(boxC.lock, ''); }
+    F.place(x, FLOOR + y, dir, SC);
+    F.blinkAt(t);
+    // ballons : coup de pied quand elle passe
+    for (const b of balloons) {
+      if (running && y > -4 && Math.abs(b.bx + b.x - x) < 9 && b.y > -2 && Math.abs(b.vy) < 20) { b.vy = -150 - Math.random() * 60; b.vx = dir * (40 + Math.random() * 40); }
+      b.vy += 420 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= .985;
+      if (b.y > 0) { b.y = 0; b.vy = Math.abs(b.vy) > 40 ? -b.vy * .35 : 0; b.vx *= .7; }
+      b.x += (-b.x) * Math.min(1, dt * .25);
+      tf(b.g, `translate(${R(b.bx + b.x)} ${R(b.by + b.y)}) rotate(${R(b.rot + b.vx * .2)})`);
+    }
+    // Myrtille la suit des yeux
+    M.look(Math.max(-16, Math.min(12, (x - 304) / 7)), t);
+    tf(bigIn, `translate(0 ${R(Math.sin(t * 1.6) * 3)}) rotate(${R(Math.sin(t * 1.1) * 4)})`);
+    // le Game Master passe la tête par la fenêtre
+    const peek = keys(lt, [[0, 0], [5, 0], [5.6, 1], [7.4, 1], [8, 0], [LOOP, 0]]);
+    gm.place(338, 143 + 52 * (1 - peek), -1, .5);
+    gm.stand();
+    show(gmLabel, peek > .6);
+    const sec = Math.max(0, 3600 - Math.floor(t * 3));
+    timer.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    sfx.set(running, 1 + Math.sin(t * 18) * .05);
+    gacha.set(kind === 'lock', popAt(lt, t0));
+    if (kind === 'lock') tf(gacha.g, `translate(${x + seg[4] * 18} ${FLOOR - 66}) rotate(10)`);
+    const q = kind === 'look' || kind === 'spin';
+    huh.set(q, popAt(lt, t0));
+    if (q) tf(huh.g, `translate(${x + 4} ${FLOOR - 112})`);
+  };
+}
+function bdGorilla(p) {
+  const fur = '#4a4552', furSh = '#36323d', tan = '#b9a28c';
+  const g = mk(p, 'g', { class: 'inked' });
+  // bras gauche posé au sol
+  mk(g, 'path', { fill: furSh, d: 'M-30 -78 C-50 -66 -52 -30 -46 -6 C-44 2 -32 2 -32 -6 C-34 -26 -30 -50 -22 -62 Z' });
+  // corps
+  mk(g, 'ellipse', { cx: 0, cy: -46, rx: 38, ry: 42, fill: fur });
+  mk(g, 'ellipse', { cx: 4, cy: -40, rx: 24, ry: 28, fill: tan });
+  mk(g, 'path', { class: 'ln th', d: 'M-18 -54 Q4 -70 26 -54', 'stroke-dasharray': '2.4 2.4', style: 'stroke:#6d5b4a' });
+  // pieds
+  mk(g, 'ellipse', { cx: -22, cy: -6, rx: 17, ry: 10, fill: fur });
+  mk(g, 'ellipse', { cx: 26, cy: -6, rx: 17, ry: 10, fill: fur });
+  mk(g, 'ellipse', { cx: -16, cy: -6, rx: 9, ry: 6, fill: tan, 'stroke-width': 1.4 });
+  mk(g, 'ellipse', { cx: 32, cy: -6, rx: 9, ry: 6, fill: tan, 'stroke-width': 1.4 });
+  // tête
+  const head = mk(g, 'g', { transform: 'translate(0 -94)' });
+  const hi = mk(head, 'g');
+  mk(hi, 'circle', { cx: -28, cy: -2, r: 8, fill: fur });
+  mk(hi, 'circle', { cx: 28, cy: -2, r: 8, fill: fur });
+  mk(hi, 'circle', { cx: -28, cy: -2, r: 4, fill: tan, 'stroke-width': 1.2 });
+  mk(hi, 'circle', { cx: 28, cy: -2, r: 4, fill: tan, 'stroke-width': 1.2 });
+  mk(hi, 'circle', { r: 29, fill: fur });
+  mk(hi, 'path', { fill: tan, d: 'M-20 -6 C-22 -16 -10 -18 0 -10 C10 -18 22 -16 20 -6 C24 6 18 22 0 22 C-18 22 -24 6 -20 -6 Z' });
+  mk(hi, 'path', { class: 'ln', d: 'M-20 -12 Q-10 -20 0 -12 Q10 -20 20 -12', 'stroke-width': 3, style: 'stroke:' + furSh });
+  const eyes = mk(hi, 'g');
+  for (const x of [-9, 9]) {
+    mk(eyes, 'circle', { cx: x, cy: -5, r: 4.6, class: 'k-ink' });
+    mk(eyes, 'circle', { cx: x - 1.4, cy: -6.6, r: 1.5, fill: '#fff', class: 'ns' });
+  }
+  const shut = mk(hi, 'path', { class: 'ln', d: 'M-13 -5 h8 M5 -5 h8', 'stroke-width': 2.4 });
+  mk(hi, 'path', { class: 'k-ink ns', d: 'M-4 5 a1.8 1.4 0 1 0 .1 0 Z M4 5 a1.8 1.4 0 1 0 .1 0 Z' });
+  mk(hi, 'path', { class: 'ln', d: 'M-7 13 Q0 18 7 13', 'stroke-width': 1.8 });
+  // bras droit + banane
+  mk(g, 'path', { fill: furSh, d: 'M28 -76 C46 -70 50 -50 40 -38 C36 -34 28 -36 28 -42 C32 -50 30 -60 22 -64 Z' });
+  const ban = mk(g, 'g', { transform: 'translate(36 -44)' });
+  const bi = mk(ban, 'g');
+  mk(bi, 'path', { class: 'k-gold', d: 'M-4 2 C-10 -14 -6 -30 6 -38 C2 -26 2 -12 6 2 Z' });
+  mk(bi, 'path', { class: 'k-wood-sh', d: 'M6 -38 l3 -4 l1.6 1.4 l-2.6 4 Z', 'stroke-width': 1.2 });
+  mk(bi, 'path', { class: 'ln th', d: 'M-1 0 C-5 -14 -2 -26 4 -34', style: 'stroke:var(--gold-sh)' });
+  mk(g, 'ellipse', { cx: 36, cy: -40, rx: 8, ry: 6.4, fill: fur });
+  return {
+    look(a, t) {
+      tf(hi, `rotate(${R(a)})`);
+      const closed = (t % 4.1) > 3.95;
+      show(eyes, !closed); show(shut, closed);
+      tf(bi, `rotate(${R(Math.sin(t * 2.2) * 6)} 0 0)`);
+    }
+  };
+}
+
+/* ---------- 17 : buffet à volonté de Narbonne (27 ans de Gold Moumoule) ---------- */
+function sceneBuffet(s) {
+  const W = 360, H = 330, FLOOR = 314;
+  bdBg(s, W, H, '#e8a77d');
+  const d = mk(s, 'g', { class: 'inked' });
+  mk(d, 'rect', { x: -4, y: 150, width: W + 8, height: 110, fill: '#c9805a' });
+  mk(d, 'path', { class: 'ln th', d: 'M0 150 H360', 'stroke-width': 2 });
+  // sol en damier
+  mk(d, 'rect', { x: -4, y: 262, width: W + 8, height: 80, class: 'k-cream' });
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 13; c++) if ((r + c) % 2) mk(d, 'rect', { x: c * 30 - 6, y: 262 + r * 24, width: 30, height: 24, fill: '#2b3a44', class: 'ns' });
+  mk(d, 'path', { class: 'ln', d: 'M0 262 H360', 'stroke-width': 2.2 });
+  // enseigne
+  mk(d, 'rect', { x: 46, y: 14, width: 268, height: 46, rx: 6, class: 'k-red' });
+  mk(d, 'rect', { x: 51, y: 19, width: 258, height: 36, rx: 4, fill: 'none', style: 'stroke:var(--gold)', 'stroke-width': 1.6 });
+  mk(s, 'text', { x: 180, y: 45, class: 'bd-sign', 'text-anchor': 'middle' }).textContent = 'LES GRANDS BUFFETS';
+  // lampes
+  for (const x of [24, 336]) {
+    mk(d, 'path', { class: 'ln th', d: `M${x} 0 V70` });
+    mk(d, 'path', { class: 'k-gold', d: `M${x - 14} 86 Q${x} 64 ${x + 14} 86 Z` });
+    mk(d, 'circle', { cx: x, cy: 88, r: 4, class: 'k-paper' });
+  }
+  // le buffet
+  mk(d, 'rect', { x: -4, y: 188, width: W + 8, height: 12, fill: '#c9ced3' });
+  mk(d, 'rect', { x: -4, y: 200, width: W + 8, height: 62, class: 'k-wood-sh' });
+  mk(d, 'path', { class: 'ln th', d: 'M40 206 V256 M120 206 V256 M200 206 V256 M280 206 V256', style: 'stroke:var(--wood)' });
+  mk(d, 'path', { class: 'ln', d: 'M-4 140 H364', style: 'stroke:rgba(255,255,255,.7)', 'stroke-width': 3 });
+  for (const x of [20, 180, 340]) mk(d, 'path', { class: 'ln th', d: `M${x} 140 V188` });
+  const FOODS = [
+    ['#f2c14e', 'frites'], ['#f39a5b', 'crevettes'], ['#7cb860', 'salade'], ['#fff6e3', 'sushis'], ['#8a5530', 'boulettes'], ['#f08fb0', 'gâteaux']
+  ];
+  FOODS.forEach(([c], i) => {
+    const x = 30 + i * 60;
+    mk(d, 'rect', { x: x - 24, y: 178, width: 48, height: 12, rx: 2, fill: '#dfe3e6' });
+    for (let k = 0; k < 6; k++) mk(d, 'circle', { cx: x - 16 + k * 6.4, cy: 177 - (k % 2) * 3, r: 4.4, fill: c, 'stroke-width': 1.2 });
+    if (i % 2) {
+      mk(d, 'path', { fill: '#dfe3e6', d: `M${x - 22} 178 Q${x} 150 ${x + 22} 178 Z`, opacity: .9 });
+      mk(d, 'circle', { cx: x, cy: 158, r: 2.6, fill: '#c9ced3' });
+    }
+  });
+  // nos deux chics
+  const layer = mk(s, 'g');
+  const A = figure(layer, 'axel', 'axelSuit');
+  const E = figure(layer, 'emmie', 'emmieBlack');
+  const SC = .92;
+  const plates = [A, E].map((F, k) => {
+    const pg = mk(F.body, 'g', { transform: 'translate(27 -84)' });
+    const pile = mk(pg, 'g', { class: 'inked' });
+    mk(pg, 'ellipse', { rx: 15, ry: 3.6, fill: '#fff', stroke: 'var(--ink)', 'stroke-width': 1.8 });
+    const items = [];
+    const n = k === 0 ? 18 : 8;
+    for (let i = 0; i < n; i++) {
+      const [c] = FOODS[(i * 5 + k) % FOODS.length];
+      const row = Math.floor(i / 2), col = i % 2;
+      const it = mk(pile, 'g', { transform: `translate(${R((col ? 5 : -5) + (row % 2) * 2)} ${R(-5 - row * 7.4)})` });
+      const it2 = mk(it, 'g');
+      mk(it2, 'ellipse', { rx: 6.6, ry: 4.6, fill: c, 'stroke-width': 1.3 });
+      items.push(it2);
+    }
+    const candle = mk(pg, 'g', { transform: `translate(0 ${-10 - Math.ceil(n / 2) * 7.4})` });
+    mk(candle, 'text', { class: 'bd-candle', 'text-anchor': 'middle', y: 0 }).textContent = '27';
+    const flame = mk(candle, 'path', { d: 'M0 -20 C-4 -24 -2 -30 0 -34 C2 -30 4 -24 0 -20 Z', fill: '#ffb43a', stroke: 'var(--ink)', 'stroke-width': 1.2 });
+    return { pg, pile, items, candle, flame };
+  });
+  const sparkle = mk(s, 'g');
+  const sp = [[0, 0], [0, 0], [0, 0]].map(() => mk(sparkle, 'use', { href: '#sparkle', width: 14, height: 14 }));
+  const kira = bdSfx(s, 'キラッ', 0, 0, 20, -10, '(KIRA)');
+  const mogu = bdSfx(s, 'モグモグ', 180, 116, 28, -6, '(MOGU MOGU)');
+  const doon = bdSfx(s, 'ドーン', 74, 112, 30, -10, '(DOON)');
+  const bubble = bdBubble(s, 190, 104, 160, 28, 'Joyeux anniv’, capitaine !', 11, 40);
+  const LOOP = 13;
+  return (t, dt) => {
+    const lt = t % LOOP;
+    // entrée en se pavanant, sortie à droite
+    const ax = keys(lt, [[0, -70], [3.6, 140], [11, 140], [13, 420]], p => p);
+    const ex = keys(lt, [[0, -20], [3.6, 236], [11, 236], [13, 480]], p => p);
+    const walking = lt < 3.6 || lt > 11;
+    for (const [F, x, k] of [[A, ax, 0], [E, ex, 1]]) {
+      if (walking) F.walk(lt * 1.7 + k * .3, .9); else F.stand();
+      F.armNear.set(-8, -84);
+      F.lean(walking ? 2 : 0, walking ? -Math.abs(Math.cos(lt * 1.7 * 2 * Math.PI)) * 2 : 0);
+      F.place(x, FLOOR, 1, SC);
+      F.blinkAt(t + k);
+    }
+    // la pile grandit en passant devant les plats
+    plates.forEach((P, k) => {
+      const shown = lt < 3.6 ? Math.floor(clamp01(lt / 3.4) * P.items.length) : lt < 6.2 ? P.items.length : Math.max(0, Math.round(P.items.length * (1 - clamp01((lt - 6.4) / 3.4))));
+      P.items.forEach((it, i) => { show(it, i < shown); });
+      const wob = k === 0 && lt > 3.6 && lt < 6.4 ? Math.sin(lt * 9) * 3 : 0;
+      tf(P.pile, `rotate(${R(wob)} 0 0)`);
+      const c = k === 0 && lt > 4.2 && lt < 6.4;
+      show(P.candle, c);
+      if (c) tf(P.flame, `scale(${R(1 + Math.sin(t * 22) * .08)} ${R(1 + Math.sin(t * 17) * .12)})`);
+    });
+    // expressions
+    if (lt < 3.6) { A.expr('proud'); E.expr('smile'); }
+    else if (lt < 6.2) { A.expr(lt < 4.2 ? 'wow' : 'joy'); E.expr('happy'); E.place(ex, FLOOR, lt > 4 ? -1 : 1, SC); }
+    else if (lt < 10) { A.expr('chew'); E.expr('chew'); }
+    else { A.expr('love'); E.expr('love'); }
+    // paillettes chic pendant le défilé
+    show(sparkle, walking);
+    sp.forEach((n, i) => {
+      const x = (i ? ex : ax) + [-26, 30, -10][i], y = FLOOR - 140 + Math.sin(t * 5 + i) * 6;
+      n.setAttribute('x', R(x)); n.setAttribute('y', R(y));
+    });
+    kira.set(walking && lt < 3.6, 1);
+    tf(kira.g, `translate(${R(ex + 26)} ${FLOOR - 150}) rotate(-10)`);
+    doon.set(lt > 3.6 && lt < 6.2, popAt(lt, 3.6));
+    show(bubble, lt > 4.4 && lt < 6.2);
+    mogu.set(lt > 6.4 && lt < 10, popAt(lt, 6.4) * (1 + Math.sin(t * 14) * .04));
+  };
+}
+
+/* ---------- 18 : la bague en argent forgée (26 ans de Silver Moumoulette) ---------- */
+function sceneForge(s) {
+  const W = 360, H = 330, FLOOR = 306, uid = 'bd' + (++bdUid);
+  bdBg(s, W, H, '#3b2a24');
+  const defs = mk(s, 'defs');
+  const rg = mk(defs, 'radialGradient', { id: uid + '-glow' });
+  mk(rg, 'stop', { offset: 0, 'stop-color': '#ffd166', 'stop-opacity': .95 });
+  mk(rg, 'stop', { offset: .5, 'stop-color': '#ff7a2f', 'stop-opacity': .5 });
+  mk(rg, 'stop', { offset: 1, 'stop-color': '#ff7a2f', 'stop-opacity': 0 });
+  const d = mk(s, 'g', { class: 'inked' });
+  // briques du mur
+  for (let y = 10; y < 250; y += 20) for (let x = -20 + (y / 20 % 2) * 18; x < W; x += 36) mk(d, 'rect', { x, y, width: 34, height: 18, rx: 2, fill: '#4a352c', stroke: '#2a1c17', 'stroke-width': 1 });
+  mk(d, 'rect', { x: -4, y: 252, width: W + 8, height: 90, fill: '#2a1d18' });
+  mk(d, 'path', { class: 'ln', d: 'M0 252 H360', 'stroke-width': 2.2 });
+  // outils au mur
+  const tools = mk(d, 'g', { transform: 'translate(206 40)' });
+  mk(tools, 'rect', { x: 0, y: 0, width: 140, height: 6, class: 'k-wood' });
+  mk(tools, 'path', { class: 'k-wood', d: 'M14 6 h5 v40 h-5 Z M54 6 h5 v34 h-5 Z M94 6 h4 v44 h-4 Z' });
+  mk(tools, 'path', { fill: '#8d949b', d: 'M6 46 h21 v9 h-21 Z M47 40 h19 v8 h-19 Z' });
+  mk(tools, 'path', { class: 'ln', d: 'M110 8 l10 40 M122 8 l-6 40', 'stroke-width': 3, style: 'stroke:#8d949b' });
+  mk(tools, 'circle', { cx: 132, cy: 30, r: 10, fill: 'none', 'stroke-width': 3, style: 'stroke:#8d949b' });
+  // la forge
+  const glow = mk(s, 'circle', { cx: 60, cy: 214, r: 120, fill: `url(#${uid}-glow)` });
+  const forge = mk(s, 'g', { class: 'inked' });
+  mk(forge, 'path', { fill: '#7a4a3a', d: 'M6 300 V150 Q60 108 114 150 V300 Z' });
+  for (let y = 160; y < 300; y += 16) mk(forge, 'path', { class: 'ln th', d: `M10 ${y} H110`, style: 'stroke:#4a2a20' });
+  mk(forge, 'path', { class: 'k-ink', d: 'M28 262 V214 Q60 186 92 214 V262 Z' });
+  const flames = mk(forge, 'g');
+  const fl = [[42, '#ff7a2f'], [60, '#ffb43a'], [78, '#ff7a2f'], [60, '#ffe08a']].map(([x, c], i) =>
+    mk(flames, 'path', { fill: c, d: `M${x - 10} 262 C${x - 12} 246 ${x - 4} 236 ${x} 222 C${x + 4} 236 ${x + 12} 246 ${x + 10} 262 Z`, 'stroke-width': i === 3 ? 0 : 1.4 }));
+  // billot + enclume + triboulet
+  const AX = 238, AY = 242;
+  mk(d, 'path', { class: 'k-wood', d: `M${AX - 22} ${FLOOR} V${AY + 30} H${AX + 22} V${FLOOR} Z` });
+  mk(d, 'path', { class: 'ln th', d: `M${AX - 14} ${AY + 40} V${FLOOR - 6} M${AX + 8} ${AY + 36} V${FLOOR - 10}`, style: 'stroke:var(--wood-sh)' });
+  mk(d, 'path', { fill: '#5d646b', d: `M${AX - 34} ${AY} H${AX + 26} Q${AX + 40} ${AY} ${AX + 48} ${AY - 6} Q${AX + 38} ${AY + 8} ${AX + 22} ${AY + 10} V${AY + 18} H${AX + 14} L${AX + 18} ${AY + 30} H${AX - 22} L${AX - 18} ${AY + 18} H${AX - 26} V${AY + 8} Q${AX - 34} ${AY + 6} ${AX - 34} ${AY} Z` });
+  mk(d, 'path', { class: 'ln th', d: `M${AX - 30} ${AY + 3} H${AX + 24}`, style: 'stroke:#8d949b' });
+  mk(d, 'path', { fill: '#9aa3ab', d: `M${AX - 6} ${AY - 3} L${AX + 36} ${AY - 6} L${AX + 36} ${AY - 2} L${AX - 6} ${AY} Z`, 'stroke-width': 1.4 });
+  const ring = mk(s, 'g', { transform: `translate(${AX + 12} ${AY - 3})` });
+  const ringE = mk(ring, 'ellipse', { rx: 3.4, ry: 7, fill: 'none', 'stroke-width': 4.4 });
+  const ringHot = mk(ring, 'ellipse', { rx: 3.4, ry: 7, fill: 'none', 'stroke-width': 2.6 });
+  const ringGlow = mk(ring, 'circle', { r: 14, fill: `url(#${uid}-glow)` });
+  ringE.style.stroke = 'var(--ink)';
+  // seau d'eau pour la trempe
+  mk(d, 'path', { fill: '#7d8890', d: 'M300 306 L296 266 H340 L336 306 Z' });
+  mk(d, 'ellipse', { cx: 318, cy: 266, rx: 22, ry: 5, fill: '#6fc0d0' });
+  // Gold Moumoule au travail
+  const A = figure(s, 'axel', 'axelForge');
+  const SC = .84;
+  const hammer = mk(A.armNear.b, 'g', { transform: 'translate(0 21.5) rotate(-90)', class: 'inked' });
+  mk(hammer, 'rect', { x: -2, y: -2, width: 4, height: 20, class: 'k-wood', 'stroke-width': 1.4 });
+  mk(hammer, 'rect', { x: -7, y: 14, width: 14, height: 8, rx: 1.4, fill: '#8d949b', 'stroke-width': 1.6 });
+  // étincelles et cœurs
+  const fx = mk(s, 'g');
+  const sparks = [...Array(14)].map(() => ({ n: mk(fx, 'path', { d: 'M0 0 L5 0', stroke: '#ffd166', 'stroke-width': 2, 'stroke-linecap': 'round' }), vx: 0, vy: 0, x: 0, y: 0, life: 0 }));
+  const hearts = [...Array(6)].map(() => ({ n: bdHeart(fx, 0, 0, 1, '#ff8fa8'), x: 0, y: 0, life: 0 }));
+  const kan = bdSfx(s, 'カン！', 0, 0, 24, -8, '(KAN)');
+  const kira = bdSfx(s, 'キラッ', AX + 40, AY - 40, 22, 8, '(KIRA)');
+  const steam = mk(s, 'g', { class: 'bd-steam' });
+  bdHeart(steam, 0, 0, 3.2, 'rgba(255,255,255,.75)');
+  const think = mk(s, 'g', { transform: 'translate(118 74)' });
+  mk(think, 'circle', { cx: 46, cy: 58, r: 4, fill: '#fff', stroke: 'var(--ink)', 'stroke-width': 1.4 });
+  mk(think, 'circle', { cx: 38, cy: 46, r: 6, fill: '#fff', stroke: 'var(--ink)', 'stroke-width': 1.4 });
+  mk(think, 'ellipse', { cx: 0, cy: 14, rx: 40, ry: 26, fill: '#fff', stroke: 'var(--ink)', 'stroke-width': 1.8 });
+  for (const [x, r] of [[-11, 10], [11, 10]]) {
+    mk(think, 'circle', { cx: x, cy: 14, r, fill: 'var(--frog)', stroke: 'var(--ink)', 'stroke-width': 1.6 });
+    mk(think, 'circle', { cx: x, cy: 14, r: r - 3.6, fill: 'var(--lens)', stroke: 'var(--gold)', 'stroke-width': 1.6 });
+    mk(think, 'ellipse', { cx: x, cy: 14.6, rx: 1.6, ry: 3.2, fill: 'var(--ink)' });
+  }
+  bdHeart(think, 0, -2, 1.1);
+  const LOOP = 8.6, BEAT = .72, N = 6;
+  let lastHit = -1;
+  return (t, dt) => {
+    const lt = t % LOOP;
+    const hitting = lt < BEAT * N;
+    const b = (lt % BEAT) / BEAT;
+    A.stand();
+    A.place(186, FLOOR, 1, SC);
+    if (hitting) {
+      // lever (0 → .7) puis frapper (.7 → 1)
+      const up = b < .7 ? easeIO(b / .7) : 1 - easeIO((b - .7) / .3);
+      A.armNear.set(-48 - up * 128, -34 + up * 22);
+      A.armFar.set(-40, -50);
+      A.lean(6 - up * 4);
+      A.expr('focus');
+      const k = Math.floor(lt / BEAT);
+      if (b > .97 || (k !== lastHit && b < .05 && k > 0)) {
+        if (k !== lastHit) {
+          lastHit = k;
+          for (const sp of sparks) { sp.x = AX + 12; sp.y = AY - 6; const a = Math.PI + Math.random() * Math.PI; sp.vx = Math.cos(a) * (80 + Math.random() * 90); sp.vy = Math.sin(a) * (80 + Math.random() * 90); sp.life = .45; }
+          const h = hearts[k % hearts.length]; h.x = AX + 4 + Math.random() * 20; h.y = AY - 16; h.life = 1.4;
+        }
+      }
+      kan.set(b < .3 && lt > BEAT * .8, popAt(b, 0, .2));
+      const odd = Math.floor(lt / BEAT) % 2;
+      tf(kan.g, `translate(${odd ? AX + 52 : AX + 18} ${odd ? AY - 48 : AY - 86}) rotate(${odd ? 8 : -8})`);
+    } else {
+      lastHit = -1;
+      A.armNear.set(-30, -60);
+      A.armFar.set(-20, -40);
+      A.expr(lt < BEAT * N + .6 ? 'smile' : 'love');
+      kan.set(false);
+    }
+    A.blinkAt(t);
+    // couleur de la bague : rouge-orange → argent
+    const cool = clamp01((lt - BEAT * N) / 1.2);
+    const hot = 1 - cool;
+    ringHot.style.stroke = `rgb(${R(255 - 60 * cool)},${R(120 + 85 * cool)},${R(40 + 175 * cool)})`;
+    ringGlow.setAttribute('opacity', R(hot * (.7 + Math.sin(t * 9) * .2)));
+    kira.set(cool > .9, popAt(lt, BEAT * N + 1.2));
+    // vapeur en cœur
+    const st = clamp01((lt - BEAT * N - .2) / 2.2);
+    show(steam, st > 0 && st < 1);
+    tf(steam, `translate(${AX + 12} ${R(AY - 20 - st * 60)}) scale(${R(.5 + st * .7)})`);
+    steam.setAttribute('opacity', R(st < .2 ? st * 5 : 1 - (st - .2) / .8));
+    show(think, lt > BEAT * N + 1.4);
+    tf(think, `translate(118 ${R(74 + Math.sin(t * 2) * 2)})`);
+    for (const sp of sparks) {
+      sp.life -= dt; sp.vy += 300 * dt; sp.x += sp.vx * dt; sp.y += sp.vy * dt;
+      show(sp.n, sp.life > 0);
+      if (sp.life > 0) tf(sp.n, `translate(${R(sp.x)} ${R(sp.y)}) rotate(${R(Math.atan2(sp.vy, sp.vx) * 180 / Math.PI)})`);
+    }
+    for (const h of hearts) {
+      h.life -= dt; h.y -= 34 * dt; h.x += Math.sin(t * 4 + h.y) * .3;
+      show(h.n, h.life > 0);
+      if (h.life > 0) { tf(h.n, `translate(${R(h.x)} ${R(h.y)}) scale(${R(1 + (1.4 - h.life) * .5)})`); h.n.setAttribute('opacity', R(Math.min(1, h.life))); }
+    }
+    fl.forEach((f, i) => tf(f, `translate(${60} 262) scale(${R(1 + Math.sin(t * (7 + i) + i) * .1)} ${R(1 + Math.sin(t * (9 + i) + i * 2) * .16)}) translate(-60 -262)`));
+    glow.setAttribute('opacity', R(.8 + Math.sin(t * 6) * .12));
+  };
+}
+
+/* ---------- 19 : concert à Londres (27 ans de Silver Moumoulette) ---------- */
+function sceneConcert(s) {
+  const W = 360, H = 300, FLOOR = 294;
+  bdBg(s, W, H, '#1f3550');
+  const d = mk(s, 'g', { class: 'inked' });
+  mk(d, 'circle', { cx: 300, cy: 24, r: 12, fill: '#fff1c0' });
+  // silhouette de Londres
+  mk(d, 'path', { fill: '#16263b', d: 'M-4 74 V46 H20 V34 H34 V46 H52 V28 L60 20 L68 28 V46 H84 V52 H110 V38 H130 V52 H160 V32 H176 V52 H210 V42 H240 V52 H364 V74 Z' });
+  mk(d, 'path', { fill: '#16263b', d: 'M262 74 V20 H270 V8 L276 -2 L282 8 V20 H290 V74 Z' });
+  mk(d, 'circle', { cx: 276, cy: 26, r: 4, fill: '#fff1c0', 'stroke-width': 1.2 });
+  // mur de briques
+  mk(d, 'rect', { x: -4, y: 60, width: W + 8, height: H, fill: '#9b4a35' });
+  for (let y = 64; y < H; y += 14) for (let x = -20 + ((y - 64) / 14 % 2) * 14; x < W; x += 28) mk(d, 'rect', { x, y, width: 26, height: 12, fill: '#a8553e', stroke: '#6f3022', 'stroke-width': .9 });
+  // l'affiche (look de l'artiste, en silhouette)
+  const P = mk(s, 'g', { class: 'inked', transform: 'translate(206 66) rotate(2)' });
+  mk(P, 'rect', { width: 124, height: 150, class: 'k-paper' });
+  mk(P, 'rect', { x: 10, y: 32, width: 104, height: 90, fill: '#dfe6ee' });
+  const ph = mk(P, 'g', { transform: 'translate(62 122)' });
+  mk(ph, 'path', { fill: '#141414', d: 'M-40 0 Q-36 -30 -12 -34 L12 -34 Q36 -30 40 0 Z' });
+  for (const f of [1, -1]) {
+    const tail = mk(ph, 'g', { transform: `scale(${f} 1)` });
+    mk(tail, 'path', { fill: '#f6d3e2', d: 'M8 -96 C30 -106 42 -84 36 -60 C32 -42 30 -20 34 -4 L24 -4 C20 -22 22 -40 26 -58 C30 -76 24 -88 10 -90 Z' });
+    mk(tail, 'path', { class: 'ns', fill: '#ef5fa7', d: 'M24 -98 h9 v7 h-9 Z M29 -66 h8 v7 h-9 Z M25 -32 h9 v7 h-10 Z' });
+  }
+  mk(ph, 'path', { fill: '#141414', d: 'M-14 -78 C-15 -100 15 -102 16 -78 L16 -54 C10 -46 -10 -46 -15 -54 Z' });
+  mk(ph, 'path', { fill: '#e8c9a0', d: 'M-2 -76 l2.4 5 l5.4 .6 l-4 3.6 l1.2 5.4 l-5 -2.8 l-4.8 2.8 l1 -5.4 l-4 -3.6 l5.4 -.6 Z', 'stroke-width': 1 });
+  mk(P, 'text', { x: 62, y: 25, class: 'bd-poster', 'text-anchor': 'middle' }).textContent = 'KALIKA';
+  mk(P, 'text', { x: 62, y: 137, class: 'bd-poster-sm', 'text-anchor': 'middle' }).textContent = 'LIVE IN LONDON';
+  // le tampon de l'erreur
+  const stamp = mk(s, 'g', { transform: 'translate(268 128) rotate(-14)' });
+  const st = mk(stamp, 'g');
+  mk(st, 'rect', { x: -60, y: -22, width: 120, height: 44, rx: 4, fill: 'rgba(255,246,227,.88)', stroke: '#d7263d', 'stroke-width': 4 });
+  mk(st, 'text', { y: -3, class: 'bd-stamp', 'text-anchor': 'middle' }).textContent = 'PAS LA BONNE';
+  mk(st, 'text', { y: 15, class: 'bd-stamp', 'text-anchor': 'middle' }).textContent = 'KALIKA !';
+  // mange-debout couvert de pintes vides
+  const bar = mk(s, 'g', { class: 'inked' });
+  mk(bar, 'path', { class: 'k-wood-sh', d: 'M176 FLOOR_Y V250 H184 V FLOOR_Y Z'.replace(/FLOOR_Y/g, FLOOR) });
+  mk(bar, 'path', { class: 'k-wood-sh', d: `M164 ${FLOOR} h32 v-4 h-32 Z` });
+  mk(bar, 'ellipse', { cx: 180, cy: 248, rx: 30, ry: 6, class: 'k-wood' });
+  for (const [x, y] of [[160, 246], [170, 249], [182, 246], [193, 249], [201, 245], [176, 243]]) {
+    mk(bar, 'path', { fill: 'rgba(255,255,255,.55)', d: `M${x - 4} ${y - 15} H${x + 4} L${x + 3.4} ${y} H${x - 3.4} Z`, 'stroke-width': 1.1 });
+    mk(bar, 'path', { class: 'ns', fill: '#fff6e3', d: `M${x - 3.6} ${y - 6} H${x + 3.6} L${x + 3.4} ${y - 4} H${x - 3.4} Z`, opacity: .8 });
+  }
+  // la bande : Silver, Gold et les potes anglais, pinte à la main
+  const crew = [
+    [figure(s, 'axel', 'axelTank'), 40, 1, 0],
+    [figure(s, 'emmie', 'emmie'), 100, 1, 1],
+    [figure(s, { hair: '#c8642d', freckles: true, beard: true }, 'mateRed'), 262, -1, 2],
+    [figure(s, { hair: '#e9d27a', cap: '#24324a', iris: '#4f7fa8' }, 'mateTeal'), 322, -1, 3]
+  ];
+  const SC = .74;
+  const pints = crew.map(([F]) => {
+    const g = mk(F.armNear.b, 'g', { class: 'inked' });
+    mk(g, 'path', { fill: '#f2a93b', d: 'M-5 -12 H5 L4.2 6 H-4.2 Z', 'stroke-width': 1.4 });
+    mk(g, 'path', { fill: '#fff6e3', d: 'M-5.6 -12 Q-5 -16 -1.6 -15 Q0 -17.6 2.6 -15.4 Q5.8 -16 5.6 -12 Z', 'stroke-width': 1.2 });
+    mk(g, 'path', { class: 'ln ns', d: 'M-2.6 -8 V3', stroke: 'rgba(255,255,255,.6)', 'stroke-width': 1.4 });
+    return g;
+  });
+  const arm = (k, a1, a2) => { crew[k][0].armNear.set(a1, a2); tf(pints[k], `translate(0 21.5) rotate(${R(-(a1 + a2))})`); };
+  const hs = mk(s, 'g');
+  const hrt = [0, 1, 2].map(() => bdHeart(hs, 0, 0, 1.2));
+  const gaan = bdSfx(s, 'ガーン', 74, 92, 32, -8, '(GAAN)');
+  const haha = bdSfx(s, 'ワハハ', 78, 98, 30, -10, '(WAHAHA)');
+  const cheers = bdBubble(s, 140, 192, 112, 26, 'Cheers, mates!', 11, 96);
+  const dots = bdBubble(s, 120, 120, 40, 24, '…', 16, 'left');
+  const shock = mk(s, 'g', { class: 'ns' });
+  for (let i = 0; i < 9; i++) mk(shock, 'path', { d: `M${14 + i * 18} 70 V${140 + (i % 3) * 14}`, stroke: 'rgba(255,255,255,.55)', 'stroke-width': 2 });
+  const LOOP = 9.4;
+  return (t, dt) => {
+    const lt = t % LOOP;
+    crew.forEach(([F, x, dir, k]) => {
+      let y = 0;
+      F.stand(); F.tilt(0);
+      if (lt < 2.6) {
+        if (k < 2) {
+          const j = Math.abs(Math.sin(lt * Math.PI * 2.2 + k));
+          y = -j * 14;
+          F.legNear.set(-10 * j, 30 * j); F.legFar.set(10 * j, 30 * j);
+          F.armFar.set(-160, -10);
+          arm(k, -150, -20);
+          F.expr(k ? 'wow' : 'happy');
+        } else { arm(k, -30, -70); F.expr('smile'); F.lean(Math.sin(t * 2 + k) * 2); }
+      } else if (lt < 4.8) {
+        arm(k, -20, -60);
+        F.expr('deadpan');
+      } else if (lt < 8.6) {
+        F.lean(12 + Math.sin(t * 20 + k) * 2, 0);
+        const clink = Math.sin((lt - 4.8) * 3.4) > 0;
+        arm(k, clink ? -140 : -60, clink ? -10 : -70);
+        F.armFar.set(-20, -100);
+        F.expr(k === 3 ? 'joy' : 'laugh');
+      } else { arm(k, -30, -70); F.expr('smile'); }
+      F.place(x, FLOOR + y, dir, SC);
+      F.blinkAt(t + k);
+    });
+    const sp = lt < 2.4 ? 0 : popAt(lt, 2.4, .22);
+    show(stamp, lt > 2.4 && lt < 9.2);
+    tf(st, `scale(${R(lt < 2.62 ? 2.4 - sp * 1.4 : 1)})`);
+    const shake = lt > 2.45 && lt < 2.8 ? Math.sin(lt * 90) * 3 : 0;
+    s.style.transform = shake ? `translateX(${R(shake)}px)` : '';
+    show(hs, lt < 2.6);
+    hrt.forEach((h, i) => { const p = (lt * .9 + i / 3) % 1; tf(h, `translate(${R(120 + i * 18 + Math.sin(p * 6) * 4)} ${R(170 - p * 70)}) scale(${R(1 + p * .4)})`); h.setAttribute('opacity', R(1 - p)); });
+    gaan.set(lt > 2.5 && lt < 4.8, popAt(lt, 2.5));
+    show(shock, lt > 2.5 && lt < 4.8);
+    show(dots, lt > 3.2 && lt < 4.8);
+    haha.set(lt > 4.8 && lt < 8.6, popAt(lt, 4.8) * (1 + Math.sin(t * 16) * .05));
+    show(cheers, lt > 5.4 && lt < 8.6);
+  };
+}
+
+/* ---------- 20 : la bague en or et rubis (30 ans de Gold Moumoule) ---------- */
+function sceneResto(s) {
+  const W = 360, H = 330;
+  bdBg(s, W, H, '#1e3b34');
+  const d = mk(s, 'g', { class: 'inked' });
+  for (const x of [26, 140, 254]) mk(d, 'rect', { x, y: 70, width: 80, height: 120, fill: 'none', style: 'stroke:var(--gold)', 'stroke-width': 2 });
+  mk(d, 'path', { fill: '#7a1f2b', d: 'M-4 -4 H40 Q30 120 46 260 H-4 Z M364 -4 H320 Q330 120 314 260 H364 Z' });
+  mk(d, 'path', { class: 'ln th', d: 'M14 0 Q10 120 20 258 M340 0 Q346 120 338 258', style: 'stroke:#4e1119' });
+  // lustre
+  mk(d, 'path', { class: 'ln', d: 'M180 0 V20', style: 'stroke:var(--gold)' });
+  mk(d, 'path', { class: 'k-gold', d: 'M140 34 Q180 52 220 34 L212 30 Q180 42 148 30 Z' });
+  for (const x of [146, 163, 180, 197, 214]) {
+    mk(d, 'rect', { x: x - 2, y: 20, width: 4, height: 10, class: 'k-paper', 'stroke-width': 1 });
+    mk(d, 'path', { d: `M${x} 19 q-2.6 -4 0 -7 q2.6 3 0 7 Z`, fill: '#ffb43a', 'stroke-width': 1 });
+  }
+  mk(d, 'path', { class: 'ln', d: 'M150 22 L180 6 L210 22', style: 'stroke:var(--gold)', 'stroke-width': 1.6 });
+  // chaises
+  for (const [x, f] of [[46, 1], [314, -1]]) {
+    mk(d, 'path', { fill: '#7a1f2b', transform: `translate(${x} 0) scale(${f} 1)`, d: 'M-20 160 Q-22 140 -8 138 Q6 140 4 160 V262 H-20 Z' });
+    mk(d, 'path', { class: 'ln', transform: `translate(${x} 0) scale(${f} 1)`, d: 'M-20 160 Q-22 140 -8 138 Q6 140 4 160 V262', style: 'stroke:var(--gold)', 'stroke-width': 2 });
+  }
+  mk(d, 'rect', { x: -4, y: 300, width: W + 8, height: 40, fill: '#3a2420' });
+  // le serveur blond, trop sympa (derrière la table)
+  const Wt = figure(s, { hair: '#f1cf5e', iris: '#4f7fa8' }, 'waiter');
+  const tray = mk(Wt.armFar.b, 'g', { transform: 'translate(0 21.5)' });
+  mk(tray, 'path', { d: 'M-4 -8 h4 v-10 h-4 Z M6 -8 h4 v-10 h-4 Z', fill: 'rgba(255,240,200,.8)', stroke: 'var(--ink)', 'stroke-width': 1 });
+  mk(tray, 'ellipse', { cx: 3, cy: -7, rx: 13, ry: 2.6, fill: '#c9ced3', stroke: 'var(--ink)', 'stroke-width': 1.4 });
+  const thumb = mk(Wt.armNear.b, 'path', { d: 'M2 20 q2 -7 -1 -9', fill: 'none', stroke: 'var(--ink)', 'stroke-width': 4.4, 'stroke-linecap': 'round' });
+  mk(Wt.armNear.b, 'path', { d: 'M2 20 q2 -7 -1 -9', fill: 'none', style: 'stroke:var(--skin)', 'stroke-width': 2.4, 'stroke-linecap': 'round' });
+  const niko = bdSfx(s, 'ニコッ', 270, 156, 22, 8, '(NIKO)');
+  const wBubble = bdBubble(s, 120, 104, 172, 28, 'Joyeux anniversaire, monsieur !', 10.5, 92);
+  const figs = mk(s, 'g');
+  const E = figure(figs, 'emmie', 'emmieEmerald');
+  const A = figure(figs, 'axel', 'axelSuit');
+  const SC = .84;
+  // la table
+  const T = mk(s, 'g', { class: 'inked' });
+  mk(T, 'path', { class: 'k-paper', d: 'M74 244 Q180 228 286 244 L298 320 Q180 334 62 320 Z' });
+  mk(T, 'path', { class: 'ln th', d: 'M110 250 Q104 290 100 324 M180 246 V330 M250 250 Q256 290 260 324', style: 'stroke:var(--cream-sh)' });
+  mk(T, 'ellipse', { cx: 180, cy: 242, rx: 106, ry: 12, class: 'k-paper' });
+  // assiettes immenses, portions minuscules
+  for (const x of [118, 242]) {
+    mk(T, 'ellipse', { cx: x, cy: 240, rx: 26, ry: 6, fill: '#fff' });
+    mk(T, 'ellipse', { cx: x, cy: 240, rx: 16, ry: 3.4, fill: 'none', style: 'stroke:var(--cream-sh)', 'stroke-width': 1 });
+  }
+  const bite = mk(T, 'g');
+  mk(bite, 'circle', { cx: 242, cy: 238.6, r: 2.2, fill: '#c0563b', 'stroke-width': 1 });
+  mk(bite, 'path', { d: 'M243 236 l3 -3', stroke: '#3fa34d', 'stroke-width': 1.6 });
+  mk(T, 'circle', { cx: 118, cy: 238.6, r: 2.2, fill: '#c0563b', 'stroke-width': 1 });
+  // verres
+  for (const x of [146, 214]) mk(T, 'path', { fill: 'rgba(255,255,255,.55)', d: `M${x - 5} 210 H${x + 5} Q${x + 5} 224 ${x} 226 V236 H${x + 4} V239 H${x - 4} V236 H${x} V226 Q${x - 5} 224 ${x - 5} 210 Z`, 'stroke-width': 1.3 });
+  // bougie « 30 »
+  const cdl = mk(T, 'g', { transform: 'translate(160 238)' });
+  mk(cdl, 'text', { class: 'bd-candle', 'text-anchor': 'middle', 'font-size': 26 }).textContent = '30';
+  const fl = mk(cdl, 'path', { d: 'M0 -22 C-4 -26 -2 -32 0 -36 C2 -32 4 -26 0 -22 Z', fill: '#ffb43a', stroke: 'var(--ink)', 'stroke-width': 1.2 });
+  // l'écrin
+  const box = mk(s, 'g');
+  const lid = mk(box, 'g');
+  mk(box, 'rect', { x: -9, y: -8, width: 18, height: 10, rx: 2, fill: '#b3202f', stroke: 'var(--ink)', 'stroke-width': 1.6 });
+  const ringG = mk(box, 'g', { transform: 'translate(0 -9)' });
+  const rays = mk(ringG, 'g');
+  for (let i = 0; i < 12; i++) mk(rays, 'path', { d: `M0 0 L${R(Math.cos(i * Math.PI / 6 - .07) * 46)} ${R(Math.sin(i * Math.PI / 6 - .07) * 46)} L${R(Math.cos(i * Math.PI / 6 + .07) * 46)} ${R(Math.sin(i * Math.PI / 6 + .07) * 46)} Z`, fill: 'rgba(255,224,138,.55)' });
+  mk(ringG, 'ellipse', { rx: 6, ry: 3.6, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 3.6 });
+  mk(ringG, 'ellipse', { rx: 6, ry: 3.6, fill: 'none', stroke: 'var(--gold)', 'stroke-width': 2 });
+  mk(ringG, 'path', { d: 'M0 -9 L3.4 -5 L0 -1.6 L-3.4 -5 Z', fill: '#d7263d', stroke: 'var(--ink)', 'stroke-width': 1.2 });
+  mk(ringG, 'path', { d: 'M-1 -6.4 l1 -1.2', stroke: '#fff', 'stroke-width': 1 });
+  mk(lid, 'path', { d: 'M-9 -8 H9 V-12 Q9 -15 6 -15 H-6 Q-9 -15 -9 -12 Z', fill: '#b3202f', stroke: 'var(--ink)', 'stroke-width': 1.6 });
+  const feathers = [...Array(5)].map(() => {
+    const f = mk(s, 'path', { d: 'M0 -7 Q4 0 0 7 Q-4 0 0 -7 Z', fill: 'var(--crow)', stroke: 'var(--ink)', 'stroke-width': 1 });
+    return { f, x: 0, y: 0, vx: 0, vy: 0, life: 0 };
+  });
+  const paku = bdSfx(s, 'パクッ', 288, 150, 20, 10, '(PAKU)');
+  const kira = bdSfx(s, 'キラッ', 196, 168, 24, -8, '(KIRA)');
+  const doki = bdSfx(s, 'ドキッ', 300, 112, 30, 10, '(DOKI)');
+  const hs = mk(s, 'g');
+  const hrt = [0, 1, 2, 3].map(() => bdHeart(hs, 0, 0, 1.3));
+  const LOOP = 12.4;
+  let burst = false;
+  const fork = mk(A.armNear.b, 'path', { d: 'M0 22 v-12 M-1.6 10 v-4 M1.6 10 v-4', stroke: '#c9ced3', 'stroke-width': 1.4, fill: 'none' });
+  return (t, dt) => {
+    const lt = t % LOOP;
+    for (const [F, x, dir] of [[E, 76, 1], [A, 284, -1]]) {
+      F.legNear.set(-86, 88); F.legFar.set(-82, 86);
+      F.armNear.set(-20, -60); F.armFar.set(-10, -50);
+      F.lean(0);
+      F.tilt(0);
+      F.place(x, 312, dir, SC);
+      F.blinkAt(t + x);
+    }
+    // 0–1,6 : il avale la mini-portion en une bouchée
+    const eat = keys(lt, [[0, 0], [.5, 0], [.8, 1], [1.1, 0], [12.4, 0]]);
+    A.armNear.set(-20 - eat * 100, -60 - eat * 50);
+    show(bite, lt < .8 || lt > 12);
+    show(fork, true);
+    // 1,6–3,4 : elle fait glisser l'écrin
+    const slide = keys(lt, [[1.6, 0], [3.2, 1], [11.6, 1], [12.2, 0]]);
+    E.armNear.set(-20 - slide * 50, -60 + slide * 40);
+    show(box, lt > 1.6 && lt < 12);
+    tf(box, `translate(${R(128 + slide * 84)} 241) scale(1.4)`);
+    const open = keys(lt, [[3.4, 0], [3.8, 1], [11.4, 1], [11.8, 0]]);
+    tf(lid, `translate(0 -8) rotate(${R(-open * 110)} -9 0) translate(0 8)`);
+    show(ringG, open > .3);
+    tf(rays, `rotate(${R(t * 30)}) scale(${R(open)})`);
+    kira.set(lt > 3.8 && lt < 6.6, popAt(lt, 3.8));
+    // 4,2 : les ailes se déploient
+    const w = keys(lt, [[4.2, 0], [4.5, 1], [7.6, 1], [8.2, 0]]);
+    tf(A.wing, `rotate(${R(100 * w)} -1 -112)`);
+    show(A.wingFar, w > .05);
+    if (w > .05) tf(A.wingFar, `rotate(${R(70 * w)} -1 -112)`);
+    if (lt > 4.2 && !burst) {
+      burst = true;
+      for (const f of feathers) { f.x = 290 + Math.random() * 30; f.y = 170 + Math.random() * 20; f.vx = (Math.random() - .2) * 60; f.vy = -40 - Math.random() * 50; f.life = 2.6; }
+    }
+    if (lt < 4) burst = false;
+    for (const f of feathers) {
+      f.life -= dt; f.vy = Math.min(f.vy + 70 * dt, 26); f.x += (f.vx + Math.sin(t * 3 + f.y) * 20) * dt; f.y += f.vy * dt;
+      show(f.f, f.life > 0);
+      if (f.life > 0) tf(f.f, `translate(${R(f.x)} ${R(f.y)}) rotate(${R(Math.sin(t * 4 + f.x) * 40)})`);
+    }
+    doki.set(lt > 4.3 && lt < 7, popAt(lt, 4.3));
+    // 8–12 : le serveur arrive, pouce levé, sourire qui brille
+    const wx = keys(lt, [[0, 420], [7.6, 420], [9.2, 208], [11.4, 208], [12.4, 420]], p => p);
+    const wWalk = (lt > 7.6 && lt < 9.2) || lt > 11.4;
+    if (wWalk) Wt.walk(lt * 1.6); else Wt.stand();
+    Wt.armFar.set(-70, -80);
+    const thumbUp = lt > 9.4 && lt < 11.4;
+    if (!wWalk) Wt.armNear.set(thumbUp ? -120 : 10, thumbUp ? -50 : -10);
+    show(thumb, thumbUp);
+    Wt.expr(thumbUp ? 'joy' : 'smile');
+    Wt.place(wx, 300, -1, .92);
+    Wt.blinkAt(t + 3);
+    niko.set(thumbUp, popAt(lt, 9.4));
+    show(wBubble, lt > 9.6 && lt < 11.4);
+    // expressions
+    if (lt < 1.6) { A.expr(lt < .8 ? 'smile' : 'chew'); E.expr('smile'); }
+    else if (lt < 4.2) { A.expr('smile'); E.expr('love'); }
+    else if (lt < 8.2) { A.expr(lt < 5.6 ? 'wow' : 'love'); E.expr('joy'); }
+    else if (lt < 11.6) { A.expr('happy'); E.expr('joy'); }
+    else { A.expr('love'); E.expr('love'); }
+    paku.set(lt > .8 && lt < 1.6, popAt(lt, .8));
+    show(hs, lt > 5.2 && lt < 8.2);
+    hrt.forEach((h, i) => { const p = ((lt - 5.2) * .6 + i / 4) % 1; tf(h, `translate(${R(150 + i * 20 + Math.sin(p * 7 + i) * 6)} ${R(200 - p * 90)}) scale(${R(.8 + p * .5)})`); h.setAttribute('opacity', R(1 - p)); });
+    tf(fl, `scale(${R(1 + Math.sin(t * 21) * .07)} ${R(1 + Math.sin(t * 15) * .12)})`);
+  };
+}
+const BD_SCENES = { escape: sceneEscape, buffet: sceneBuffet, forge: sceneForge, concert: sceneConcert, resto: sceneResto };
+/* =========================================================
+   Île des Anniversaires : contenu (source unique) + rendu
+   ========================================================= */
+const BIRTHDAYS = {
+  16: { age: 25, title: 'Les 25 ans de Silver Moumoulette', sub: 'L’escape game maison', scene: 'escape', still: 2, color: '#3fa34d',
+    alt: 'Silver Moumoulette court dans tous les sens dans un petit appartement plein de ballons, de coffres à cadenas, avec Myrtille la peluche gorille et sa banane.',
+    note: 'Un escape game monté de A à Z par Gold Moumoule, dans notre appart. Des ballons partout par terre, des cadenas partout, et Myrtille avec sa banane.' },
+  17: { age: 27, title: 'Les 27 ans de Gold Moumoule', sub: 'Les Grands Buffets', scene: 'buffet', still: 5, color: '#e2432f',
+    alt: 'Gold Moumoule en costume et Silver Moumoulette en robe noire défilent devant le buffet des Grands Buffets, avec des assiettes qui débordent.',
+    note: 'Tenue de soirée exigée… pour un buffet à volonté. La classe, et l’appétit.' },
+  18: { age: 26, title: 'Les 26 ans de Silver Moumoulette', sub: 'La bague en argent', scene: 'forge', still: 7.4, color: '#9aa3ab',
+    alt: 'Gold Moumoule forge une bague en argent sur une enclume ; les étincelles se transforment en cœurs.',
+    note: 'Une bague en argent, forgée de ses propres mains dans un atelier. Avec amour, à chaque coup de marteau.' },
+  19: { age: 27, title: 'Les 27 ans de Silver Moumoulette', sub: 'Concert à Londres', scene: 'concert', still: 6, color: '#2c9fb0',
+    alt: 'Silver Moumoulette et Gold Moumoule, pinte à la main avec deux potes anglais, sautent de joie devant l’affiche du concert, découvrent que ce n’est pas la bonne Kalika et éclatent de rire.',
+    note: 'Le concert de sa chanteuse préférée, à Londres… sauf que les organisateurs avaient mis la mauvaise photo. Ce n’était pas la bonne Kalika. On a ri comme jamais, bu plein de bières et on s’est fait des potes anglais.' },
+  20: { age: 30, title: 'Les 30 ans de Gold Moumoule', sub: 'La bague en or et rubis', scene: 'resto', still: 5, color: '#f2c14e',
+    alt: 'Dans un restaurant très chic, Silver Moumoulette fait glisser un écrin vers Gold Moumoule : une bague en or avec un rubis. Ses ailes se déploient, et le serveur blond lève le pouce.',
+    note: 'Une bague en or personnalisée, avec un rubis, offerte dans un restaurant très chic. Un serveur adorable, et c’était délicieux.' }
+};
+for (const [day, b] of Object.entries(BIRTHDAYS)) DAYS[day] = { kind: 'bday', ...b };
+const GIFT_POS = [[62, 590], [130, 620], [200, 632], [270, 620], [338, 590]];
+
+function buildGiftSpot(day, k) {
+  const [x, y] = GIFT_POS[k];
+  const st = spotStatus(day);
+  const d = DAYS[day];
+  const g = mk(spotsG, 'g', { class: `spot ${st}`, transform: `translate(${x} ${y})`, tabindex: '0', role: 'button' });
+  g.setAttribute('aria-label', st === 'locked' ? `Cadeau du ${frDay(day)}, encore fermé` : `${d.title}, cadeau du ${frDay(day)}${st === 'today' ? ', nouveau' : ''}`);
+  const inner = mk(g, 'g', { class: 'spot-inner' });
+  mk(inner, 'rect', { x: -36, y: -84, width: 72, height: 112, fill: '#000', 'fill-opacity': 0 });
+  mk(inner, 'rect', { x: -34, y: -82, width: 68, height: 108, rx: 14, class: 'ring' });
+  const box = mk(inner, 'g', { class: 'gift inked' });
+  const col = st === 'locked' ? 'var(--mist)' : d.color;
+  if (st === 'seen') {
+    mk(box, 'text', { class: 'gift-age', x: 0, y: -40 }).textContent = String(d.age);
+    mk(box, 'rect', { x: -20, y: -30, width: 40, height: 30, rx: 2, fill: col });
+    mk(box, 'rect', { x: -4, y: -30, width: 8, height: 30, class: 'k-gold' });
+    const lid = mk(box, 'g', { transform: 'translate(28 -30) rotate(32)' });
+    mk(lid, 'rect', { x: -12, y: -5, width: 26, height: 9, rx: 2, fill: col });
+  } else {
+    mk(box, 'rect', { x: -20, y: -32, width: 40, height: 32, rx: 2, fill: col });
+    mk(box, 'rect', { x: -23, y: -40, width: 46, height: 10, rx: 2, fill: col });
+    mk(box, 'path', { class: 'k-gold', d: 'M-4 -40 H4 V0 H-4 Z' });
+    mk(box, 'path', { class: 'k-gold', d: 'M0 -40 C-6 -54 -19 -52 -15 -43 C-13 -39 -5 -40 0 -40 Z M0 -40 C6 -54 19 -52 15 -43 C13 -39 5 -40 0 -40 Z' });
+  }
+  const lock = mk(inner, 'svg', { class: 'lock', x: -9, y: -26, width: 18, height: 18, viewBox: '0 0 24 24' });
+  mk(lock, 'use', { href: '#i-lock', fill: 'currentColor' });
+  mk(inner, 'rect', { class: 'tag', x: -24, y: 4, width: 48, height: 18, rx: 4 });
+  mk(inner, 'text', { class: 'tag-text', x: 0, y: 17 }).textContent = `${day} déc.`;
+  mk(inner, 'use', { href: '#sparkle', class: 'sparkle-s', x: 14, y: -62, width: 18, height: 18 });
+  wireSpot(g, day);
+}
+/* Vignette de la fiche : un gâteau et l'âge en bougies */
+function cakeArt(age, color) {
+  const s = document.createElementNS(NS, 'svg');
+  s.setAttribute('viewBox', '-44 -70 88 88');
+  s.setAttribute('class', 'avatar big');
+  s.setAttribute('aria-hidden', 'true');
+  const g = mk(s, 'g', { class: 'inked' });
+  mk(g, 'ellipse', { cx: 0, cy: 8, rx: 40, ry: 7, class: 'k-paper' });
+  mk(g, 'rect', { x: -32, y: -22, width: 64, height: 30, rx: 5, fill: color });
+  mk(g, 'path', { class: 'k-paper', d: 'M-32 -16 Q-32 -22 -26 -22 H26 Q32 -22 32 -16 V-12 Q26 -4 20 -12 Q14 -4 8 -12 Q2 -4 -4 -12 Q-10 -4 -16 -12 Q-22 -4 -28 -12 Q-30 -10 -32 -12 Z' });
+  mk(g, 'text', { class: 'bd-candle', 'text-anchor': 'middle', y: -26, 'font-size': 30 }).textContent = String(age);
+  mk(g, 'path', { class: 'bd-flame', d: 'M0 -54 C-4 -58 -2 -64 0 -68 C2 -64 4 -58 0 -54 Z', fill: '#ffb43a', 'stroke-width': 1.2 });
+  return s;
+}
+RENDER.bday = (body, d, day, art) => {
+  art.append(cakeArt(d.age, d.color));
+  const s = document.createElementNS(NS, 'svg');
+  s.setAttribute('class', 'bd-scene');
+  s.setAttribute('role', 'img');
+  s.setAttribute('aria-label', d.alt);
+  const tick = BD_SCENES[d.scene](s);
+  body.append(s);
+  body.append(el('p', { class: 'lede quote', text: d.note }));
+  if (reduced()) { tick(d.still, 0); return; }
+  const t0 = performance.now();
+  let last = t0;
+  const step = now => {
+    tick((now - t0) / 1000, Math.min(.05, (now - last) / 1000));
+    last = now;
+    rideAnim = requestAnimationFrame(step);
+  };
+  rideAnim = requestAnimationFrame(step);
 };
 /* Poulpo s'envole au premier looping, tentacules en panique */
 function launchPoulpo(svg, x, y, caption) {
